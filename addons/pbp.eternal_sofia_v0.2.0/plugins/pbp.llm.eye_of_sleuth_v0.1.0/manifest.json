@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.4.0",
+  "plugin_type": "assembly_plugin",
+  "plugin_id": "pbp.llm.eye_of_sleuth",
+  "plugin_name": "Eye-Of-Sleuth 侦探之眼（VLM 拍照阅卷）",
+  "plugin_name_en": "Eye-of-Sleuth Vision Grading",
+  "plugin_version": "0.1.0",
+  "publisher": "PBP-OFFICIAL",
+  "official": true,
+  "signature": "PBP-OFFICIAL-LLM-EYE-OF-SLEUTH",
+  "host_addon": "pbp.eternal_sofia",
+  "entry_point": "eye_of_sleuth.runner:EyeOfSleuth",
+  "registry_namespace": "pbp.plugins.llm.eye",
+  "ui": {
+    "panel": "ui/panel.html",
+    "scripts": [
+      "ui/panel.js"
+    ],
+    "kind": "panel",
+    "name": "🔍 Eye-Of-Sleuth 侦探之眼 / VLM 拍照阅卷"
+  }
+}

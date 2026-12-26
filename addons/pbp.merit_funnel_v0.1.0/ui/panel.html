@@ -1,0 +1,70 @@
+<!--
+  卓越漏斗 Merit-Funnel · 操作面板（v2.4.2 UI 桥接）
+  本片段由主程序在 ModuleAddons 标签页内注入；仅允许使用 PBPAddon 桥接：
+    - 读取主控底稿：window.PBPAddon.hostConsole()
+    - 一键导入 BKT：window.PBPAddon.importToBkt(snapshot)
+    - 校验/物化：window.PBPAddon.invoke(ADDON_ID, "materialize", ...)
+  不直接访问主程序内部状态、不操作其它模组界面。
+-->
+<div class="addon-panel" data-addon="pbp.merit_funnel">
+  <div class="addon-panel-head">
+    <span class="addon-panel-title">🔻 卓越漏斗 Merit-Funnel</span>
+    <span class="addon-panel-sub">把大题按「维度」拆细 · 每个维度只挂一个知识组块 · 一键导入 BKT</span>
+  </div>
+
+  <div class="addon-hint">
+    <b>用途 / Purpose：</b>
+    现实中一道题往往不考全部知识组块。本模组让你把大题拆成若干「维度」
+    （dimension，如主观题的 (1)、(2) 小问），<b>每个维度只挂一个组块</b>；
+    导入后每个组块在 BKT 里收到一串连续观测，未考该组块的题目既不会误填 0，
+    也不依赖空白。每道大题最多 <b>256</b> 个维度。
+  </div>
+
+  <!-- ① 组块目录 -->
+  <div class="addon-field">
+    <label>① 知识组块目录 Skill groups
+      <span class="addon-en">BKT 中每个“组块/模块”对应一个可追踪知识单元；维度要挂到这些组块上。</span></label>
+    <div class="addon-row">
+      <input type="text" id="mfNewGroup" class="addon-input" placeholder="新增组块名称 / new group name" style="flex:1;">
+      <button type="button" class="btn cfg-btn" data-act="addgroup">＋ 添加 Add</button>
+      <button type="button" class="btn cfg-btn" data-act="importbase">⤓ 导入主控底稿</button>
+    </div>
+    <div id="mfGroupChips" class="mf-chips"></div>
+    <div class="addon-state" id="mfBaseState">尚未导入主控底稿。</div>
+  </div>
+
+  <!-- ② 大题与维度 -->
+  <div class="addon-field">
+    <label>② 大题与维度 Questions &amp; dimensions
+      <span class="addon-en">每题可拆多个维度；每个维度必须选择且仅选择一个知识组块。</span></label>
+    <div id="mfQuestions"></div>
+    <div class="addon-row">
+      <button type="button" class="btn cfg-btn" data-act="addq">＋ 添加大题 Add question</button>
+      <button type="button" class="btn cfg-btn" data-act="clear">清空 Reset</button>
+    </div>
+  </div>
+
+  <!-- ③ 投影预览 -->
+  <div class="addon-field">
+    <label>③ 双投影预览 Projections
+      <span class="addon-en">A=教师视图（纵向对齐，●=考/—=不考）；B=BKT 视图（每组块连续观测序列）。</span></label>
+    <div class="addon-state" id="mfValidateState">尚未生成预览。</div>
+    <div id="mfProjA"></div>
+    <div id="mfProjB"></div>
+  </div>
+
+  <!-- ④ 一键导入 BKT -->
+  <div class="addon-field">
+    <label>④ 一键导入 BKT Import into console
+      <span class="addon-en">把维度真正落成主控的组块/项；作答 0/1 之后在主控网格或 Panther-Paw 录入。</span></label>
+    <div class="addon-row">
+      <select id="mfImportMode" class="addon-input" style="flex:1;">
+        <option value="append">追加 Append：保留现有组块与已录数据，新增维度追加为新项</option>
+        <option value="replace">覆盖 Replace：清空现有组块，仅按本卷重建</option>
+      </select>
+      <button type="button" class="btn cfg-btn" data-act="import">⤒ 一键导入 BKT</button>
+    </div>
+    <div class="addon-state" id="mfImportState">尚未导入。</div>
+    <div class="addon-hint" id="mfImportHint"></div>
+  </div>
+</div>

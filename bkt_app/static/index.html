@@ -1,0 +1,482 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Polar Blue Panther BKT 组块追踪控制台</title>
+<link rel="icon" type="image/png" href="/static/avatar.png">
+<link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+<!-- ============ 左侧：控制面板 ============ -->
+<div id="left">
+  <div class="panel-head">
+    <span class="title"><span class="brand">Polar Blue Panther</span> <span data-i18n="app_title">BKT 组块追踪控制台</span></span>
+    <span class="head-spacer"></span>
+    <label class="lang-wrap">
+      <span class="lang-lbl" data-i18n="lang_label">Language</span>
+      <select id="langSel" class="lang-sel" onchange="setLang(this.value)">
+        <option value="zh">中文</option>
+        <option value="en">English</option>
+      </select>
+    </label>
+  </div>
+
+  <div class="left-body">
+
+    <!-- 学生数量 -->
+    <div class="card">
+      <div class="card-title" data-i18n="c_students">学生数量</div>
+      <div class="row">
+        <button class="btn" onclick="chgStudents(-10)">−10</button>
+        <button class="btn" onclick="chgStudents(-1)">−1</button>
+        <!-- v2.4.2: 学生上限 1024 -->
+        <input type="number" id="nStudents" class="num-mid" value="80" min="1" max="1024"
+               onchange="setStudents(this.value)">
+        <button class="btn" onclick="chgStudents(1)">+1</button>
+        <button class="btn" onclick="chgStudents(10)">+10</button>
+      </div>
+      <div class="hint"><span data-i18n="c_students_range">学号范围：</span><span id="stuMin">S01</span> ~ <span id="stuMax">S80</span></div>
+    </div>
+
+    <!-- 模块列表 -->
+    <div class="card">
+      <div class="card-title">
+        <span data-i18n="c_modules">追踪模块（组块）</span>
+        <span class="title-btns">
+          <button class="btn square" id="refreshModuleBtn" onclick="forceRefreshModules()"
+                  data-i18n-title="refresh_mod_tip"
+                  title="强制刷新：重建追踪模块面板，修复界面显示异常">⟳</button>
+          <button class="btn small add" onclick="addModule()" data-i18n="add_module">+ 新增模块</button>
+        </span>
+      </div>
+      <div id="moduleList"></div>
+    </div>
+
+    <!-- ===== 个人统计 ===== -->
+    <div class="card stat-card">
+      <div class="card-title" data-i18n="c_personal">个人 · 各组块追踪平均数</div>
+      <div class="row chk-row">
+        <label class="chk"><input type="checkbox" id="personalAvg" checked>
+          <span data-i18n="p_avg">计算平均数</span></label>
+        <label class="chk"><input type="checkbox" id="personalWeighted">
+          <span data-i18n="p_wavg">计算加权平均数</span></label>
+      </div>
+      <div class="hint" data-i18n="p_weight_hint">各组块权重（权重决定求平均时每个模块的占比，默认均为 1 即普通平均）：</div>
+      <div class="row" id="weightInputs"></div>
+    </div>
+
+    <!-- ===== 编组统计 ===== -->
+    <div class="card stat-card">
+      <div class="card-title" data-i18n="c_group">编组 · 各组块追踪加权平均 / 方差 / 标准差</div>
+      <div class="card-switch">
+        <label class="chk"><input type="checkbox" id="groupEnabled">
+          <span data-i18n="g_enable">启用编组计算</span></label>
+      </div>
+      <div id="groupList"></div>
+      <button class="btn small add" onclick="addGroup()" data-i18n="add_group">+ 添加编组</button>
+      <div class="hint" data-i18n="g_hint">每个编组可勾选成员（留空=全体学生），并可设置该组专属各组块权重。</div>
+    </div>
+
+    <!-- ===== 矢量图表 ===== -->
+    <div class="card chart-card">
+      <div class="card-title">
+        <span data-i18n="c_chart">矢量图表（VectorGraphics）</span>
+        <span class="title-btns">
+          <button class="btn square" id="refreshChartBtn" onclick="forceRefreshCharts()"
+                  data-i18n-title="refresh_tip"
+                  title="强制刷新：重新读取编组列表 / 模块列表，重建图表配置面板">⟳</button>
+          <button class="btn small add" onclick="addChart()" data-i18n="add_chart">+ 新建矢量图表</button>
+        </span>
+      </div>
+      <div id="chartList"></div>
+      <div class="hint" data-i18n-html="chart_hint">
+        决定右侧 <b>VectorGraphics</b> 标签页渲染哪些数据。
+      </div>
+    </div>
+
+    <!-- ===== 预警设置 ===== -->
+    <div class="card warn-card">
+      <div class="card-title" data-i18n="c_warn">预警设置</div>
+      <div class="card-switch">
+        <label class="chk"><input type="checkbox" id="warnEnabled">
+          <span data-i18n="warn_enable">启用预警</span></label>
+      </div>
+      <div class="warn-grid">
+        <div class="wrow"><span class="sw sw-ok"></span><span class="wlbl" data-i18n="warn_normal">正常</span>
+          <span class="wexpr">P ≥ <input type="number" class="num-sm" id="warnY" value="0.75"
+            step="0.01" min="0" max="1" onchange="syncWarn()"></span></div>
+        <div class="wrow"><span class="sw sw-y"></span><span class="wlbl" data-i18n="warn_yellow">黄色预警</span>
+          <span class="wexpr"><span id="wyHi">0.75</span> ＞ P ≥ <input type="number"
+            class="num-sm" id="warnO" value="0.65" step="0.01" min="0" max="1" onchange="syncWarn()"></span></div>
+        <div class="wrow"><span class="sw sw-o"></span><span class="wlbl" data-i18n="warn_orange">橙色预警</span>
+          <span class="wexpr"><span id="woHi">0.65</span> ＞ P ≥ <input type="number"
+            class="num-sm" id="warnR" value="0.55" step="0.01" min="0" max="1" onchange="syncWarn()"></span></div>
+        <div class="wrow"><span class="sw sw-r"></span><span class="wlbl" data-i18n="warn_red">红色预警</span>
+          <span class="wexpr"><span id="wrHi">0.55</span> ＞ P</span></div>
+      </div>
+      <div class="hint" data-i18n-html="warn_hint">
+        启用后，FakeShell 末尾会打印<b>预警名单</b>（危险优先排序），
+        并把评分表中触发预警的学生<b>整行标色</b>。数值越低越危险。
+      </div>
+    </div>
+
+    <!-- 运行区 -->
+    <div class="card run-card">
+      <label class="chk">
+        <input type="checkbox" id="freezeChk"> <span data-i18n="freeze">冻结参数（不做 EM 拟合，直接用输入值推理）</span>
+      </label>
+      <div class="row">
+        <button class="btn" id="undoBtn" onclick="undo()" data-i18n="undo" disabled>↶ 撤销</button>
+        <button class="btn" id="redoBtn" onclick="redo()" data-i18n="redo" disabled>↷ 重做</button>
+        <button class="btn primary big" onclick="runBKT()" data-i18n="run">▶ 运行 BKT</button>
+        <button class="btn" onclick="exportCSV()" data-i18n="export_csv">⤓ 导出 CSV</button>
+        <button class="btn" onclick="exportChartImages()" data-i18n="export_img">⤒ 导出图表</button>
+        <button class="btn" onclick="resetAll()" data-i18n="reset">↺ 重置</button>
+      </div>
+
+      <!-- ===== 配置表 + 快照缓存：长期存储 / 崩溃恢复 ===== -->
+      <div class="cfg-bar">
+        <div class="cfg-title" data-i18n="cfg_title">配置表（长期存储）</div>
+        <div class="row">
+          <select id="exportFmt" class="cfg-fmt" data-i18n-title="cfg_fmt_title">
+            <option value="json" data-i18n="cfg_fmt_json">JSON（新版 v3，更稳定）</option>
+            <option value="csv" data-i18n="cfg_fmt_csv">CSV（旧版 v1，兼容只读）</option>
+          </select>
+          <button class="btn cfg-btn" onclick="exportConfig()" data-i18n="export_cfg">⤒ 导出配置表</button>
+          <button class="btn cfg-btn" onclick="pickConfigFile()" data-i18n="import_cfg">⤓ 导入配置表</button>
+          <input type="file" id="cfgFile" accept=".json,.csv,.txt" style="display:none"
+                 onchange="onConfigChosen(event)">
+        </div>
+        <div class="hint" data-i18n-html="cfg_hint">
+          导出后可在任意时刻导入恢复：学生数、组块名称/项数、PL0·Pt·Pg·Ps、
+          全部 0/1 作答数据（含擦除标记）、权重、编组与冻结开关。
+          误关网页或服务中断都不会丢失。
+        </div>
+
+        <!-- 虚线分隔：快照缓存（临时自动快照，与长期存储职责分离） -->
+        <div class="cache-divider"></div>
+
+        <div class="cfg-title" data-i18n="cache_title">快照缓存（崩溃恢复）</div>
+        <div class="row cache-row">
+          <label class="chk"><input type="checkbox" id="crashGuardChk" onchange="onCacheSettingChange()">
+            <span data-i18n="cache_crash_guard">防止崩溃（关闭/异常退出前自动保存快照）</span></label>
+          <label class="chk"><input type="checkbox" id="idleGuardChk" onchange="onCacheSettingChange()">
+            <span data-i18n="cache_idle_guard">闲置兜底（每 60 秒写一次快照，低配可关）</span></label>
+        </div>
+        <div class="row">
+          <button class="btn cfg-btn" onclick="saveSnapshotNow()" data-i18n="cache_save_now">⭳ 立即保存快照</button>
+          <button class="btn cfg-btn" onclick="clearCache()" data-i18n="cache_clear">🗑 清除缓存</button>
+          <button class="btn cfg-btn" onclick="refreshCacheList(true)" data-i18n="cache_refresh">⟳ 刷新列表</button>
+        </div>
+        <div class="row cache-row">
+          <button class="btn cfg-btn" id="snapToggleBtn" onclick="toggleAllSnapshots()"
+                  data-i18n="cache_collapse_all">⇵ 全部收起</button>
+          <span class="refresh-toast" id="cacheToast"></span>
+        </div>
+        <div class="hint" data-i18n-html="cache_hint">
+          修改配置 / 完成 BKT 计算 / 新增学生数据后自动快照（防抖 60 秒）。
+          快照仅供崩溃与断电恢复，请勿手工编辑；正式存档请用上方导出。
+        </div>
+        <div id="cacheList" class="cache-list"></div>
+      </div>
+    </div>
+
+    <!-- ===== 独立卡片：模组管理（v2.4.1 从运行卡片拆出，不再与快照缓存共用） ===== -->
+    <div class="card modules-card">
+      <div class="card-title">
+        <span data-i18n="module_panel_title">📦 模组管理</span>
+        <span class="title-btns">
+          <button class="btn cfg-btn" onclick="refreshModules()" data-i18n="module_refresh">🔄 环境自检</button>
+          <button class="btn cfg-btn" id="moduleToggleBtn" onclick="toggleAllModules()"
+                  data-i18n="module_collapse_all">⇵ 全部收起</button>
+        </span>
+      </div>
+      <div class="hint" data-i18n="module_panel_hint">🟩底座模组启动时绑定，不可禁用；🟢扩展模组可随时启停</div>
+      <div id="modulePanel" class="module-panel"></div>
+      <div class="module-stats-row">
+        <div id="moduleStats" class="module-stats"></div>
+        <span class="refresh-toast" id="moduleToast"></span>
+      </div>
+    </div>
+
+  </div>
+</div>
+
+<!-- ============ 左右分栏拖动条 ============ -->
+<div id="splitter" title="拖动调节左右栏宽度 / Drag to resize"
+     data-i18n-title="splitter_tip"><span class="sp-grip"></span></div>
+
+<!-- ============ 右侧：FakeShellOutput / VectorGraphics（含 ResourcesMonitor） ============ -->
+<div id="right">
+  <div class="shell-head">
+    <span class="dot red"></span><span class="dot yellow"></span><span class="dot green"></span>
+    <div class="rt-tabs">
+      <button class="rtab active" id="tabBtn-shell" onclick="switchTab('shell')"
+              data-i18n="tab_shell">FakeShellOutput</button>
+      <button class="rtab" id="tabBtn-chart" onclick="switchTab('chart')"
+              data-i18n="tab_chart">VectorGraphics</button>
+      <button class="rtab" id="tabBtn-addon" onclick="switchTab('addon')"
+              data-i18n="tab_addon">ModuleAddons</button>
+    </div>
+    <button class="btn tiny" id="clearBtn" onclick="clearShell()" data-i18n="clear">清空</button>
+    <a class="rt-brand" id="brandLink" href="https://space.bilibili.com/393433555"
+       target="_blank" rel="noopener" title="Polar Blue Panther">
+      <img class="rt-avatar" src="/static/avatar.png" alt="Polar Blue Panther">
+      <span class="rt-copy" data-i18n="copyright">©版权所有：Polar Blue Panther</span>
+    </a>
+  </div>
+
+  <div class="rt-pane active" id="pane-shell">
+    <pre id="shell" class="shell-body"></pre>
+  </div>
+
+  <div class="rt-pane" id="pane-chart">
+    <!-- 资源监视：位于矢量图表之上（同属 VectorGraphics 标签页） -->
+    <div id="resArea" class="res-area embedded">
+      <div class="res-loading" data-i18n="res_loading">正在读取设备状态…</div>
+    </div>
+    <div id="chartArea" class="chart-area"></div>
+  </div>
+
+  <!-- v2.4.1 ModuleAddons：外挂模组操作面板（仅此处显示模组自带 UI，皮肤类除外） -->
+  <div class="rt-pane" id="pane-addon">
+    <div class="addon-host card">
+      <div class="addon-host-bar">
+        <label class="addon-host-lbl" for="addonSelect" data-i18n="addon_select_lbl">选择模组 Select addon：</label>
+        <select id="addonSelect" class="addon-select" onchange="onAddonSelect(this.value)">
+          <option value="" data-i18n="addon_select_empty">— 无可用模组面板 —</option>
+        </select>
+        <button class="btn tiny" id="addonReloadBtn" onclick="loadAddonPanels(true)" data-i18n="addon_reload">🔄 重新扫描</button>
+      </div>
+      <div id="addonPaneBody" class="addon-pane-body">
+        <div class="addon-empty" id="addonEmpty" data-i18n="addon_empty">
+          当前没有提供操作界面的已启用模组。
+          <br><span class="addon-en">No enabled addon provides an operation panel.</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 用户使用许可（首次拉起） ============ -->
+<div id="licMask" class="confirm-mask lic-mask" onclick="if(event.target===this){}">
+  <div class="lic-box" onclick="event.stopPropagation()">
+    <div class="lic-head">
+      <img class="lic-avatar" src="/static/avatar.png" alt="Polar Blue Panther">
+      <div>
+        <div class="lic-title">
+          <span class="lic-title-zh">用户使用许可协议</span>
+          <span class="lic-title-en">End User License Agreement</span>
+        </div>
+        <div class="lic-sub">
+          <span class="lic-sub-zh">Polar Blue Panther BKT 知识追踪控制台</span>
+          <span class="lic-sub-en">Polar Blue Panther BKT Knowledge Tracing Console</span>
+        </div>
+      </div>
+    </div>
+    <div class="lic-body">
+      <p class="lic-intro">
+        <span class="lic-zh">本系统为教育科研原型系统。</span>
+        <span class="lic-en">This system is an educational research prototype.</span>
+      </p>
+      <p class="lic-clause">
+        <span class="lic-zh">分层开源授权说明</span>
+        <span class="lic-en">Multi-License Declaration</span>
+      </p>
+      <ol>
+        <li>
+          <span class="lic-zh">CC BY-NC-SA 4.0（署名 - 非商业 - 相同方式共享）　下述核心模块、可视化资源与品牌素材采用 CC BY-NC-SA 4.0 协议：BKT 核心计算逻辑、状态管理、配置 IO 校验、Flask 主调度、前端页面骨架、前端交互逻辑、D3 矢量可视化引擎、矢量导出模块、双语文案、项目 LOGO、图标以及文档插图。</span>
+          <span class="lic-en">CC BY-NC-SA 4.0  The following core modules, visual assets and brand materials are licensed under CC BY-NC-SA 4.0: BKT core calculation logic, state management, configuration I/O validation, Flask main dispatcher, frontend page skeleton, frontend interaction logic, D3 vector visualization engine, vector export module, bilingual text, project logo, icons and documentation illustrations.</span>
+        </li>
+        <li>
+          <span class="lic-zh">MIT 协议　下述辅助工具类代码采用 MIT 协议：系统资源监控、代码自检模块、启动预检服务、无界面启动器、打包构建脚本、离线静态兜底页面。该部分可自由使用、修改、分发（包含非恶意商业用途），前提是保留原版权声明。</span>
+          <span class="lic-en">MIT License  The following auxiliary utility code is licensed under MIT License: system resource monitor, code self-check module, startup pre-check service, headless launcher, build scripts and offline fallback static page. This part may be freely used, modified and distributed (including non-malicious commercial use), provided that original copyright notice is retained.</span>
+        </li>
+        <li>
+          <span class="lic-zh">第三方依赖声明　本系统依托开源库运行：pyBKT（MIT）、Werkzeug（BSD-3-Clause）、D3.js（ISC）。本项目仅通过 API 调用第三方库，未嵌入、篡改第三方源码。第三方组件版权归其原作者所有。</span>
+          <span class="lic-en">Third-Party Dependencies  This system runs based on open-source libraries: pyBKT (MIT), Werkzeug (BSD-3-Clause), D3.js (ISC). This project calls third-party libraries via API only. No third-party source code is embedded or modified. Copyright of third-party components belongs to their respective authors.</span>
+        </li>
+      </ol>
+      <p class="lic-clause">
+        <span class="lic-zh">使用条款</span>
+        <span class="lic-en">Terms of Use</span>
+      </p>
+      <ol>
+        <li>
+          <span class="lic-zh">使用范围　所有 CC BY-NC-SA 4.0 协议下的核心模块严格禁止商用，仅可用于非商业性质的教育教学、学术研究与课题演示。禁止付费服务、商业部署、商业课程售卖、盈利性二次分发。如需商业授权，请联系原作者。</span>
+          <span class="lic-en">Scope of Use  All core modules under CC BY-NC-SA 4.0 are strictly non-commercial. They are free only for non-commercial education, academic research and research demonstration. Any paid service, commercial deployment, commercial course sale or profitable redistribution is prohibited. Commercial license can be obtained by contacting the original author.</span>
+        </li>
+        <li>
+          <span class="lic-zh">署名保留义务　任何二次使用、修改、分发（源码或编译后的 EXE），不得移除、遮挡、篡改本项目原作者署名及版权标识。衍生作品必须显著标注源自本项目。</span>
+          <span class="lic-en">Attribution Requirement  For any reuse, modification or redistribution (source code or compiled EXE), the original project author attribution and copyright marks must not be removed, obscured or altered. Derivative works must clearly state the origin from this project.</span>
+        </li>
+        <li>
+          <span class="lic-zh">相同方式共享条款　如果你基于 CC BY-NC-SA 协议的核心模块进行修改、重构、二次开发并对外分发衍生作品，则衍生作品必须采用 CC BY-NC-SA 4.0 协议发布，遵守同等非商用、署名、同协议共享约束。</span>
+          <span class="lic-en">ShareAlike Clause  If you modify, refactor or further develop and distribute derivative works based on the CC BY-NC-SA licensed core modules, such derivative works must be released under CC BY-NC-SA 4.0, subject to the same non-commercial, attribution and share-alike obligations.</span>
+        </li>
+        <li>
+          <span class="lic-zh">免责声明　本系统属于科研原型，不保证稳定性、通用性与业务可靠性。使用者自行承担全部使用风险，作者不对任何直接或间接损失承担责任。</span>
+          <span class="lic-en">Disclaimer  This system is a research prototype. No warranty for stability, generality or operational reliability is provided. The user bears all risks arising from use. The author shall not be liable for any direct or indirect losses.</span>
+        </li>
+      </ol>
+      <p class="lic-clause">
+        <span class="lic-zh">协议链接</span>
+        <span class="lic-en">License Links</span>
+      </p>
+      <p class="lic-link">CC BY-NC-SA 4.0：https://creativecommons.org/licenses/by-nc-sa/4.0/</p>
+      <p class="lic-link">MIT License：https://opensource.org/licenses/MIT</p>
+    </div>
+    <label class="lic-agree disabled" id="licAgreeWrap">
+      <input type="checkbox" id="licAgree" disabled onchange="onLicAgreeChange()">
+      <span class="lic-agree-txt" id="licAgreeTxt">
+        <span class="la-en">I have fully read and agree to all terms above.</span>
+        <span class="la-zh">我已完整阅读并同意以上全部条款。</span>
+      </span>
+      <span class="lic-timer" id="licTimer"></span>
+    </label>
+    <div class="lic-btns">
+      <button class="btn lic-enter" id="licEnter" disabled onclick="acceptLicense()" data-i18n="lic_enter">进入系统</button>
+      <button class="btn lic-refuse" onclick="refuseLicense()" data-i18n="lic_refuse">拒绝</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 二次确认弹窗 ============ -->
+<div id="confirmMask" class="confirm-mask">
+  <div class="confirm-box" onclick="event.stopPropagation()">
+    <div class="confirm-title" id="confirmTitle">确认操作</div>
+    <div class="confirm-msg" id="confirmMsg">确定执行此操作吗？</div>
+    <div class="confirm-btns">
+      <button class="btn" onclick="cancelConfirm()" data-i18n="cancel">取消</button>
+      <button class="btn danger" id="confirmOk">确认擦除</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 图表导出选择弹窗 ============ -->
+<div id="chartExpMask" class="confirm-mask" onclick="if(event.target===this)hideChartExport()">
+  <div class="confirm-box wide" onclick="event.stopPropagation()">
+    <div class="confirm-title" id="chartExpTitle" data-i18n="exp_title">导出图表</div>
+    <div class="confirm-msg" id="chartExpSummary"></div>
+    <div id="chartExpList" class="import-list exp-list"></div>
+    <!-- v1.1.2：导出格式（PNG / SVG / PDF） -->
+    <div class="exp-fmt-row">
+      <span class="exp-fmt-lbl" data-i18n="exp_format">导出格式</span>
+      <select id="chartExpFmt" class="sel-sm exp-fmt-sel">
+        <option value="png">PNG</option>
+        <option value="svg">SVG</option>
+        <option value="pdf">PDF</option>
+      </select>
+    </div>
+    <div class="hint exp-fmt-hint" data-i18n="exp_fmt_note">PNG 为 2 倍分辨率位图；SVG 与 PDF 为真矢量输出：线条、柱体、扇区与文字均为独立可编辑图元，可在 Illustrator 等矢量软件中自由修改（字体 Times New Roman）。PDF导出为测试版，可能出现显示问题，暂不支持PDF汉字导出。</div>
+    <div class="confirm-btns">
+      <button class="btn" onclick="hideChartExport()" data-i18n="cancel">取消</button>
+      <button class="btn" id="chartExpSelAll" onclick="toggleExpAll(true)"
+              data-i18n="exp_sel_all">全选</button>
+      <button class="btn" id="chartExpUnselAll" onclick="toggleExpAll(false)"
+              data-i18n="exp_unsel_all">全不选</button>
+      <button class="btn primary" id="chartExpOk" onclick="doExportSelected()"
+              data-i18n="exp_onekey">一键导出</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ 配置表导入结果弹窗 ============ -->
+<div id="importMask" class="confirm-mask" onclick="if(event.target===this)hideImport()">
+  <div class="confirm-box wide" onclick="event.stopPropagation()">
+    <div class="confirm-title" id="importTitle">配置表导入</div>
+    <div class="confirm-msg" id="importSummary"></div>
+    <div id="importList" class="import-list"></div>
+    <div class="confirm-btns">
+      <button class="btn" onclick="hideImport()" data-i18n="close">关闭</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ v1.3.0 崩溃恢复提示（异常退出后第二次启动） ============ -->
+<div id="crashMask" class="confirm-mask">
+  <div class="confirm-box" onclick="event.stopPropagation()">
+    <div class="confirm-title" data-i18n="crash_title">⚠ 检测到上次异常退出</div>
+    <div class="confirm-msg" id="crashBody"></div>
+    <div class="confirm-btns">
+      <button class="btn" onclick="dismissCrash()" data-i18n="crash_ignore">忽略（不恢复）</button>
+      <button class="btn primary" onclick="restoreCrashSnapshot()" data-i18n="crash_restore">恢复最近快照</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ v1.3.0 快照预览 / 挑选恢复弹窗 ============ -->
+<div id="cachePreviewMask" class="confirm-mask" onclick="if(event.target===this)hideCachePreview()">
+  <div class="confirm-box wide" onclick="event.stopPropagation()">
+    <div class="confirm-title" id="cachePreviewTitle" data-i18n="cache_preview_title">快照预览</div>
+    <div class="confirm-msg" id="cachePreviewBody" style="text-align:left;max-height:60vh;overflow:auto"></div>
+    <div class="confirm-btns">
+      <button class="btn" onclick="hideCachePreview()" data-i18n="cancel">取消</button>
+      <button class="btn primary" id="cachePreviewRestoreBtn" onclick="restoreFromPreview()" data-i18n="cache_restore">恢复此快照</button>
+    </div>
+  </div>
+</div>
+
+<!-- ============ v2.3.0 模组依赖拦截弹窗（复用 confirm-mask / lic-box 风格） ============ -->
+<div id="dependencyBlockDialog" class="confirm-mask" style="display:none" onclick="if(event.target===this){closeDependencyDialog()}">
+  <div class="lic-box" onclick="event.stopPropagation()">
+    <div class="lic-head"><div class="lic-title"><span class="lic-title-zh">⚠️ 无法禁用模组</span></div></div>
+    <div class="lic-body" id="dependencyBlockContent"></div>
+    <div style="text-align:right;margin-top:16px">
+      <button class="btn cfg-btn" onclick="closeDependencyDialog()" data-i18n="module_dialog_ok">确定</button>
+    </div>
+  </div>
+</div>
+
+<script src="/static/i18n.js"></script>
+<script src="/static/d3.min.js"></script>
+<script src="/static/d3charts.js"></script>
+<script src="/static/vexport.js"></script>
+<!-- V2.0.0 前端算法底座：注册表 → 校验 → 核心计算 → 日志 → 调度（主应用不再内嵌算法逻辑） -->
+<script src="/static/kt/kt-registry.js"></script>
+<script src="/static/kt/kt-validator.js"></script>
+<script src="/static/kt/bkt-core.js"></script>
+<script src="/static/kt/kt-log.js"></script>
+<script src="/static/kt/kt-algorithms.js"></script>
+<script src="/static/kt/kt-scheduler.js"></script>
+<script src="/static/app.js"></script>
+<script src="/static/license.js"></script>
+<script>
+/* v2.4.1 模型生命周期：关闭/刷新控制台页面时通知后端卸载外挂推理模型（Eternal-Sofia）。
+   模型仅在用户点击“加载模型”时启动；关页即停，释放显存与 5010 端口，避免后台残留。
+   用 sendBeacon 保证页面卸载瞬间请求仍能发出；fetch keepalive 兜底；后端幂等。 */
+(function () {
+  function notify() {
+    try {
+      var url = "/api/addon/page_close";
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(url, new Blob(["close"], { type: "text/plain" }));
+      } else {
+        fetch(url, { method: "POST", keepalive: true, body: "close" });
+      }
+    } catch (e) { /* 页面关闭阶段静默 */ }
+  }
+  /* v2.4.1 存活心跳：页面打开即发、每 10s 一次。
+     整页关闭时 notify 的 sendBeacon 可能被浏览器丢弃，后端看门狗据心跳缺失
+     兜底卸载外挂推理服务；页面内切换标签（SPA）不触发卸载，定时器持续运行。 */
+  function heartbeat() {
+    try {
+      var hb = "/api/addon/heartbeat";
+      if (navigator.sendBeacon) {
+        navigator.sendBeacon(hb, new Blob(["hb"], { type: "text/plain" }));
+      } else {
+        fetch(hb, { method: "POST", keepalive: true, body: "hb" });
+      }
+    } catch (e) { /* 心跳阶段静默 */ }
+  }
+  heartbeat();
+  try { setInterval(heartbeat, 10000); } catch (e) { /* 定时器不可用时退化为仅信标 */ }
+  window.addEventListener("pageshow", heartbeat);
+  window.addEventListener("pagehide", notify);
+  window.addEventListener("beforeunload", notify);
+})();
+</script>
+</body>
+</html>

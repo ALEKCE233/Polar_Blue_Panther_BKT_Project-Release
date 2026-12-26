@@ -1,0 +1,216 @@
+<div class="paw-panel" data-addon="pbp.panther_paw">
+<style>
+  /* Panther-Paw 采集台 —— 统一白底黑字（与其它 Addon 一致；梦幻蓝仅属 Eternal-Sofia） */
+  [data-addon="pbp.panther_paw"]{box-sizing:border-box;font-size:13px;line-height:1.55;color:#2c3e50;}
+  [data-addon="pbp.panther_paw"] *{box-sizing:border-box;}
+  [data-addon="pbp.panther_paw"] .pw-hd{display:flex;align-items:center;gap:10px;padding:10px 12px;
+    background:#f4f8fd;border:1px solid #d6e0ec;border-radius:10px;margin-bottom:10px;}
+  [data-addon="pbp.panther_paw"] .pw-hd .t{font-size:15px;font-weight:700;color:#1f4d7a;}
+  [data-addon="pbp.panther_paw"] .pw-hd .s{font-size:11px;color:#8895a4;}
+  [data-addon="pbp.panther_paw"] .pw-card{background:#fbfdff;border:1px solid #d6e0ec;border-radius:10px;padding:10px 12px;margin-bottom:10px;}
+  [data-addon="pbp.panther_paw"] h4{margin:0 0 8px;color:#1f4d7a;font-size:13px;}
+  [data-addon="pbp.panther_paw"] .en{font-size:10px;color:#8a97ab;font-weight:400;}
+  [data-addon="pbp.panther_paw"] input[type=text],[data-addon="pbp.panther_paw"] input[type=number],
+  [data-addon="pbp.panther_paw"] select{background:#fff;border:1px solid #c3d0de;color:#2c3e50;border-radius:6px;padding:6px 8px;font-size:12px;}
+  [data-addon="pbp.panther_paw"] button{min-height:32px;padding:0 11px;margin:4px 6px 0 0;border-radius:7px;cursor:pointer;
+    border:1px solid #b9c9da;background:#eef3f9;color:#23456b;font-size:12px;}
+  [data-addon="pbp.panther_paw"] button.primary{background:#2f7fc1;border-color:#2f7fc1;color:#fff;}
+  [data-addon="pbp.panther_paw"] button.ghost{background:#fff;}
+  [data-addon="pbp.panther_paw"] button:disabled{opacity:.45;cursor:not-allowed;}
+  [data-addon="pbp.panther_paw"] .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-bottom:6px;}
+  [data-addon="pbp.panther_paw"] .hint{font-size:10px;color:#8a97ab;margin-top:6px;}
+  [data-addon="pbp.panther_paw"] .out{background:#f4f7fb;border:1px solid #d6e0ec;border-radius:8px;padding:8px;
+    font-size:12px;white-space:pre-wrap;word-break:break-word;min-height:40px;max-height:240px;overflow:auto;margin-top:8px;}
+  [data-addon="pbp.panther_paw"] table{border-collapse:collapse;width:100%;font-size:12px;}
+  [data-addon="pbp.panther_paw"] th,[data-addon="pbp.panther_paw"] td{border:1px solid #d6e0ec;padding:3px 5px;text-align:center;}
+  [data-addon="pbp.panther_paw"] .scroll{max-height:320px;overflow:auto;}
+  [data-addon="pbp.panther_paw"] .gcell{cursor:pointer;min-width:34px;user-select:none;}
+  [data-addon="pbp.panther_paw"] .g1{background:#e7f7ee;color:#1f6d43;}
+  [data-addon="pbp.panther_paw"] .g0{background:#fdf3f3;color:#c0392b;}
+  [data-addon="pbp.panther_paw"] .gn{background:#fff;color:#9aa7b5;}
+  [data-addon="pbp.panther_paw"] .gsub{background:#f4f7fb;color:#9aa7b5;cursor:not-allowed;}
+  [data-addon="pbp.panther_paw"] .bad{color:#c0392b;}
+  [data-addon="pbp.panther_paw"] .ok{color:#1f6d43;}
+  [data-addon="pbp.panther_paw"] .pw-sum{font-size:12px;color:#456;line-height:1.7;}
+  [data-addon="pbp.panther_paw"] .pw-tag{display:inline-block;font-size:10px;border:1px solid #c3d0de;border-radius:8px;padding:0 7px;margin:1px 2px;background:#eef3f9;color:#33568c;}
+
+  /* ===== 独立模板编辑窗口（modal） ===== */
+  [data-addon="pbp.panther_paw"] .pw-mask{position:fixed;inset:0;background:rgba(20,32,50,.45);z-index:99999;display:none;}
+  [data-addon="pbp.panther_paw"] .pw-mask.open{display:block;}
+  [data-addon="pbp.panther_paw"] .pw-modal{position:fixed;left:2vw;top:2vh;width:96vw;height:96vh;z-index:100000;
+    background:#fff;border:1px solid #b9c9da;border-radius:12px;box-shadow:0 12px 40px rgba(0,0,0,.25);
+    display:none;flex-direction:column;overflow:hidden;}
+  [data-addon="pbp.panther_paw"] .pw-modal.open{display:flex;}
+  [data-addon="pbp.panther_paw"] .pw-mtop{display:flex;align-items:center;justify-content:space-between;padding:10px 14px;border-bottom:1px solid #d6e0ec;background:#f4f8fd;}
+  [data-addon="pbp.panther_paw"] .pw-mtop .tt{font-weight:700;color:#1f4d7a;font-size:14px;}
+  [data-addon="pbp.panther_paw"] .pw-mbody{flex:1;display:flex;min-height:0;}
+  [data-addon="pbp.panther_paw"] .pw-edit{width:430px;min-width:360px;overflow:auto;padding:12px 14px;border-right:1px solid #d6e0ec;background:#fbfdff;}
+  [data-addon="pbp.panther_paw"] .pw-view{flex:1;overflow:auto;padding:16px;background:#e9eef5;}
+  [data-addon="pbp.panther_paw"] .pw-view .pw-sheet{width:100%;min-height:auto;max-width:760px;margin:0 auto;}
+  [data-addon="pbp.panther_paw"] .pw-mfoot{display:flex;gap:8px;align-items:center;flex-wrap:wrap;padding:10px 14px;border-top:1px solid #d6e0ec;background:#f4f8fd;}
+  [data-addon="pbp.panther_paw"] .pw-fld{margin-bottom:8px;}
+  [data-addon="pbp.panther_paw"] .pw-fld label{display:block;font-size:11px;color:#5a6b7d;margin-bottom:3px;}
+  [data-addon="pbp.panther_paw"] .pw-fld input,[data-addon="pbp.panther_paw"] .pw-fld select{width:100%;}
+  [data-addon="pbp.panther_paw"] .pw-fld-row{display:flex;gap:8px;}
+  [data-addon="pbp.panther_paw"] .pw-fld-row .pw-fld{flex:1;}
+  [data-addon="pbp.panther_paw"] .pw-q{border:1px solid #d6e0ec;border-radius:8px;padding:8px;margin-bottom:8px;background:#fff;}
+  [data-addon="pbp.panther_paw"] .pw-q-hd{display:flex;align-items:center;gap:6px;margin-bottom:6px;}
+  [data-addon="pbp.panther_paw"] .pw-q-hd .num{font-weight:700;color:#1f4d7a;min-width:42px;}
+  [data-addon="pbp.panther_paw"] .pw-q-hd select{flex:1;}
+  [data-addon="pbp.panther_paw"] .pw-q-hd input[type=number]{width:70px;}
+  [data-addon="pbp.panther_paw"] .pw-q-hd button{margin:0;padding:0 8px;min-height:28px;}
+  [data-addon="pbp.panther_paw"] .pw-q-body{font-size:12px;}
+  [data-addon="pbp.panther_paw"] .pw-q-body .pw-fld{margin-bottom:5px;}
+  [data-addon="pbp.panther_paw"] .pw-mini{display:flex;gap:6px;align-items:center;flex-wrap:wrap;font-size:11px;color:#5a6b7d;}
+  [data-addon="pbp.panther_paw"] .pw-mini input[type=number]{width:64px;}
+  [data-addon="pbp.panther_paw"] .pw-opts{display:flex;flex-wrap:wrap;gap:6px;}
+  [data-addon="pbp.panther_paw"] .pw-opt{display:inline-flex;align-items:center;gap:3px;border:1px solid #d6e0ec;border-radius:6px;padding:2px 6px;background:#fff;}
+  [data-addon="pbp.panther_paw"] .pw-opt input[type=radio],[data-addon="pbp.panther_paw"] .pw-opt input[type=checkbox]{width:auto;margin:0;}
+  [data-addon="pbp.panther_paw"] .pw-opt .mi-optlbl{width:46px;min-width:0;padding:3px 4px;text-align:center;font-weight:600;}
+  [data-addon="pbp.panther_paw"] .pw-thumbs{display:flex;flex-wrap:wrap;gap:6px;margin-top:5px;}
+  [data-addon="pbp.panther_paw"] .pw-thumb{position:relative;width:64px;height:64px;border:1px solid #c3d0de;border-radius:6px;overflow:hidden;}
+  [data-addon="pbp.panther_paw"] .pw-thumb img{width:100%;height:100%;object-fit:cover;}
+  [data-addon="pbp.panther_paw"] .pw-thumb .tb{position:absolute;top:1px;right:2px;display:flex;gap:2px;}
+  [data-addon="pbp.panther_paw"] .pw-thumb .tb span{cursor:pointer;background:rgba(255,255,255,.9);border:1px solid #c3d0de;border-radius:4px;font-size:10px;line-height:1;padding:1px 3px;}
+  [data-addon="pbp.panther_paw"] .pw-thumbwrap{display:flex;flex-direction:column;align-items:center;gap:3px;}
+  [data-addon="pbp.panther_paw"] .mi-imgscale{display:flex;align-items:center;gap:3px;}
+  [data-addon="pbp.panther_paw"] .mi-imgscale button{min-height:22px;margin:0;padding:0 7px;}
+  [data-addon="pbp.panther_paw"] .mi-imgscale input{width:50px;padding:2px 4px;text-align:center;}
+  [data-addon="pbp.panther_paw"] .mi-scpct{font-size:10px;color:#8a97ab;}
+  [data-addon="pbp.panther_paw"] .pw-sheet{background:#fff;color:#000;width:760px;min-height:1040px;margin:0 auto;padding:34px 38px;
+    box-shadow:0 4px 16px rgba(0,0,0,.18);font-family:"SimSun","Songti SC","Microsoft YaHei",serif;}
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-subj{text-align:center;font-size:26px;font-weight:700;letter-spacing:2px;margin:2px 0 10px;}
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-info{display:flex;justify-content:space-between;font-size:13px;margin-bottom:6px;}
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-info .u{display:inline-block;border-bottom:1px solid #000;min-width:120px;}
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-sep{border:0;border-top:1px solid #000;margin:8px 0 12px;}
+  [data-addon="pbp.panther_paw"] .pw-sheet table.pwc-grid{border-collapse:collapse;width:100%;table-layout:fixed;}
+  [data-addon="pbp.panther_paw"] .pw-sheet table.pwc-grid td{border:1px solid #555;padding:5px 4px;font-size:12px;vertical-align:top;
+    width:25%;white-space:normal;overflow:visible;word-break:break-word;}
+  /* 屏幕窄预览：括号可换行，绝不裁切；打印由 printCss 在 760px 固定宽度下强制 nowrap 单行 */
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-qn{font-weight:700;margin-right:3px;}
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-sc{font-size:11px;color:#333;margin-right:6px;}
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-bb{display:inline-block;min-width:16px;padding:0 3px;box-sizing:border-box;height:16px;border:1.4px solid #000;text-align:center;
+    line-height:15px;font-size:11px;margin-right:3px;white-space:nowrap;}
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-mode{font-size:10px;color:#444;margin-left:4px;}
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-blank{margin:6px 0;}
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-uline{display:inline-block;border-bottom:1px solid #000;height:20px;margin:0 4px;}
+  [data-addon="pbp.panther_paw"] .pw-sheet table.pwc-blankrow td{overflow:hidden;}
+  [data-addon="pbp.panther_paw"] .pw-sheet table.pwc-blankrow .pwc-uline{max-width:96%;}
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-judge-line{display:inline-block;border-bottom:1px solid #000;width:40px;height:16px;margin-left:6px;}
+  /* 简答题：一个完整作答矩形（相对定位画布），素材图绝对定位在框内、可拖动 */
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-block{position:relative;border:1px solid #555;margin-top:4px;overflow:hidden;box-sizing:border-box;}
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-slines{position:absolute;left:1px;right:1px;pointer-events:none;
+    background:repeating-linear-gradient(to bottom,transparent 0,transparent 25px,#bbb 25px,#bbb 26px);}
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-qimg-drag{position:absolute;border:1px solid #888;background:#fff;padding:2px;
+    box-sizing:border-box;cursor:grab;box-shadow:0 1px 3px rgba(0,0,0,.15);touch-action:none;user-select:none;}
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-qimg-drag:active{cursor:grabbing;}
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-drag-hint{font-size:10px;color:#8a97ab;margin:1px 0 0;}
+  [data-addon="pbp.panther_paw"] .pw-sheet table.pwc-square{border-collapse:collapse;table-layout:fixed;width:100%;margin-top:4px;}
+  [data-addon="pbp.panther_paw"] .pw-sheet table.pwc-square td{border:1px solid #777;height:24px;width:4.5%;padding:0;}
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-lined{border-bottom:1px solid #777;height:30px;}
+  [data-addon="pbp.panther_paw"] .pw-sheet .pwc-paper-label{font-size:12px;color:#333;margin:8px 0 2px;}
+</style>
+
+  <div class="pw-hd">
+    <span style="font-size:22px;">🐾</span>
+    <div><div class="t">Panther-Paw 采集台</div>
+      <div class="s">Answer Card &amp; Marking Collector · 名册 / 答题卡模板 / 多通道采集 / 归一化导出</div></div>
+  </div>
+
+  <div class="pw-card">
+    <h4>🔌 采集通道子面板 <span class="en">Channels（OMR / 阅卷表 Excel / 电子阅卷台）</span></h4>
+    <div class="row">
+      <select id="pawPlugin" style="flex:1;min-width:240px;"></select>
+    </div>
+    <div id="pawPluginBody"></div>
+  </div>
+
+  <div class="pw-card">
+    <h4>① 学生名册（自由编辑，新增自动延续学号） <span class="en">Roster（学号可自由增删，字母+数字，末位必须数字）</span></h4>
+    <div class="row">
+      <button class="primary" id="pwRosterAdd">＋ 新增学生行（自动编号）</button>
+      <button id="pwRosterGen">按数量生成</button>
+      <input type="number" id="pwRosterN" value="40" min="1" max="1024" style="width:80px;" title="生成数量">
+      <button id="pwRosterCheck">校验学号</button>
+      <span id="pwRosterMsg" class="hint"></span>
+    </div>
+    <div class="scroll" id="pwRoster"></div>
+  </div>
+
+  <div class="pw-card">
+    <h4>② 答题卡模板（独立窗口编辑，五类题型） <span class="en">Card Profile（选择/填空/判断/简答/写作）</span></h4>
+    <div class="pw-sum" id="pwProfileSummary">尚未打开模板编辑器。</div>
+    <div class="row">
+      <button class="primary" id="pwOpenEditor">✏️ 编辑答题卡模板（独立窗口）</button>
+      <button id="pwPrint">🖨️ 生成 / 打印答题卡</button>
+    </div>
+  </div>
+
+  <div class="pw-card">
+    <h4>③ 手动录入网格（点击客观题格子循环 空→1→0） <span class="en">Manual Tap Grid（主观题转教师阅卷，不可点）</span></h4>
+    <div class="scroll" id="pwGrid"></div>
+    <div class="hint">绿=正确(1)，红=错误(0)，灰=空；主观题（填空/简答/写作）显示 “—”，请走电子阅卷台。</div>
+  </div>
+
+  <div class="pw-card">
+    <h4>④ 归一化预览与导出 <span class="en">Normalized Export（供主程序“导入配置表”使用）</span></h4>
+    <div class="row"><button class="primary" id="pwRefresh">刷新汇总</button>
+      <span id="pwCollectCount" class="hint"></span></div>
+    <div class="scroll" id="pwPreview"></div>
+    <div class="row">
+      <button class="primary" id="pwExportJson">导出 JSON</button>
+      <button id="pwExportCsv">导出 CSV</button>
+    </div>
+    <div class="hint">手动网格与各采集通道（OMR/Excel/阅卷台）确认的记录会在这里汇总；导出文件经主程序“导入配置表”进入 BKT。</div>
+  </div>
+
+  <!-- 独立答题卡模板编辑窗口 -->
+  <div class="pw-mask" id="pwMask"></div>
+  <div class="pw-modal" id="pwModal" role="dialog" aria-modal="true">
+    <div class="pw-mtop">
+      <div class="tt">答题卡模板编辑器 · Answer Card Template Editor</div>
+      <button class="ghost" id="pwMClose" style="margin:0;">✕ 关闭</button>
+    </div>
+    <div class="pw-mbody">
+      <!-- 左：编辑 -->
+      <div class="pw-edit">
+        <div class="pw-fld"><label>顶部大字标题（学科 / 考试名，可编辑）<span class="en">Header title</span></label>
+          <input type="text" id="pwMSubject" placeholder="如：三年级数学周测"></div>
+        <div class="pw-fld-row">
+          <div class="pw-fld"><label>测试名称<span class="en"> Test</span></label><input type="text" id="pwMTestName"></div>
+          <div class="pw-fld"><label>班级<span class="en"> Class</span></label><input type="text" id="pwMClass"></div>
+        </div>
+        <div class="pw-fld-row">
+          <div class="pw-fld"><label>日期<span class="en"> Date</span></label><input type="text" id="pwMDate"></div>
+          <div class="pw-fld"><label>客观题列数<span class="en"> Cols</span></label>
+            <input type="number" id="pwMCols" min="1" max="6" value="4"></div>
+          <div class="pw-fld"><label>填空题每行<span class="en"> Blanks/row</span></label>
+            <input type="number" id="pwMBlankPerRow" min="1" max="5" value="1"></div>
+          <div class="pw-fld"><label>学号位数<span class="en"> SID</span></label>
+            <select id="pwMSidDigits"><option value="1">1</option><option value="2" selected>2</option><option value="3">3</option><option value="4">4</option></select></div>
+        </div>
+
+        <div class="row" style="margin-top:6px;">
+          <button class="primary" data-add="choice">＋选择</button>
+          <button class="primary" data-add="blank">＋填空</button>
+          <button class="primary" data-add="judge">＋判断</button>
+          <button class="primary" data-add="short">＋简答</button>
+          <button class="primary" data-add="write">＋写作</button>
+        </div>
+        <div class="hint">选择题号/分数/选项数可逐题改；题目可用 ↑↓ 排序。</div>
+        <div id="pwMItems" style="margin-top:8px;"></div>
+      </div>
+      <!-- 右：A4 实时预览 -->
+      <div class="pw-view" id="pwMView"></div>
+    </div>
+    <div class="pw-mfoot">
+      <input type="text" id="pwProfileName" placeholder="模板名称" style="min-width:150px;">
+      <button class="primary" id="pwProfileSave">保存模板</button>
+      <select id="pwProfileList" style="min-width:150px;"></select>
+      <button id="pwProfileLoad" class="ghost">载入</button>
+      <button id="pwProfileDel" class="ghost">删除</button>
+      <span id="pwProfileMsg" class="hint" style="flex:1;"></span>
+      <button class="primary" id="pwMPrint">🖨️ 生成 / 打印</button>
+    </div>
+  </div>
+</div>

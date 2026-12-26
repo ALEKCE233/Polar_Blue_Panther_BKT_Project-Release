@@ -1,0 +1,20 @@
+{
+  "schema_version": "2.4.0",
+  "plugin_type": "assembly_plugin",
+  "plugin_id": "pbp.llm.office",
+  "plugin_name": "Aioffice 办公文档生成（Word/Excel/PPT）",
+  "plugin_name_en": "Aioffice Document Generator (Word/Excel/PPT)",
+  "plugin_version": "0.1.0",
+  "publisher": "PBP-OFFICIAL",
+  "official": true,
+  "signature": "PBP-OFFICIAL-LLM-OFFICE",
+  "host_addon": "pbp.eternal_sofia",
+  "entry_point": "office_writer.runner:OfficeWriter",
+  "registry_namespace": "pbp.plugins.llm.office",
+  "ui": {
+    "panel": "ui/panel.html",
+    "scripts": ["ui/panel.js"],
+    "kind": "panel",
+    "name": "办公导出 Export"
+  }
+}

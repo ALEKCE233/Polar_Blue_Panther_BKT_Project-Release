@@ -1,0 +1,20 @@
+{
+  "schema_version": "2.4.0",
+  "plugin_type": "assembly_plugin",
+  "plugin_id": "pbp.llm.reader",
+  "plugin_name": "通用文件阅读器（Word/Excel/PPT）",
+  "plugin_name_en": "Universal File Reader (Word/Excel/PPT)",
+  "plugin_version": "0.1.0",
+  "publisher": "PBP-OFFICIAL",
+  "official": true,
+  "signature": "PBP-OFFICIAL-LLM-READER",
+  "host_addon": "pbp.eternal_sofia",
+  "entry_point": "file_reader.runner:FileReader",
+  "registry_namespace": "pbp.plugins.llm.reader",
+  "ui": {
+    "panel": "ui/panel.html",
+    "scripts": ["ui/panel.js"],
+    "kind": "panel",
+    "name": "文件导入 Import"
+  }
+}

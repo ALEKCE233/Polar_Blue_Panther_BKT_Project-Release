@@ -1,0 +1,13 @@
+{
+  "subject": "english",
+  "name": "小学英语",
+  "source": "2022新课标",
+  "starts_from_grade": 3,
+  "elements": [
+    "语言知识",
+    "语言技能",
+    "文化意识",
+    "学习策略",
+    "思维品质"
+  ]
+}

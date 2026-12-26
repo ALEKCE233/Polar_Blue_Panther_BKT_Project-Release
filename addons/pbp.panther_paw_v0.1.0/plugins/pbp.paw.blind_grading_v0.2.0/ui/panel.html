@@ -1,0 +1,32 @@
+<div class="bl" data-plugin-root>
+<style>
+  [data-plugin-root]{box-sizing:border-box;font-size:12px;color:#2c3e50;}
+  [data-plugin-root] *{box-sizing:border-box;}
+  [data-plugin-root] .b{background:#fbfdff;border:1px solid #d6e0ec;border-radius:8px;padding:9px;margin-top:8px;}
+  [data-plugin-root] .b h5{margin:0 0 6px;color:#1f4d7a;font-size:12px;}
+  [data-plugin-root] button{min-height:32px;padding:0 10px;margin:4px 6px 0 0;border-radius:8px;cursor:pointer;
+    border:1px solid #b9c9da;background:#eef3f9;color:#23456b;}
+  [data-plugin-root] button.primary{background:#2f7fc1;border-color:#2f7fc1;color:#fff;}
+  [data-plugin-root] button:disabled{opacity:.45;cursor:not-allowed;}
+  [data-plugin-root] input[type=text],[data-plugin-root] input[type=number],[data-plugin-root] input[type=file],
+  [data-plugin-root] select{
+    background:#fff;border:1px solid #c3d0de;color:#2c3e50;border-radius:6px;padding:5px 7px;font-size:12px;max-width:100%;}
+  [data-plugin-root] .hint{font-size:10px;color:#8a97ab;margin-top:6px;}
+  [data-plugin-root] .out{background:#f4f7fb;border:1px solid #d6e0ec;border-radius:8px;padding:8px;font-size:11px;
+    white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto;margin-top:8px;color:#33485c;}
+  [data-plugin-root] table{border-collapse:collapse;width:100%;font-size:11px;margin-top:6px;}
+  [data-plugin-root] th,[data-plugin-root] td{border:1px solid #d6e0ec;padding:2px 5px;text-align:center;}
+  [data-plugin-root] .bad{color:#c0392b;} [data-plugin-root] .ok{color:#1f6d43;} [data-plugin-root] .warn{color:#b8860b;}
+</style>
+  <div class="b">
+    <h5>✍ 匿名电子阅卷台（主观题/争议复核）</h5>
+    <div>评价名 <input type="text" id="blAssess" value="assessment" style="width:140px;">
+      <button class="primary" id="blInit">从采集台载入队列</button></div>
+    <div class="hint">学生顺序随机打乱、身份隐藏，避免光环效应。先在 OMR 通道把主观题/争议转来，此处逐题给分。</div>
+    <div id="blCard" style="margin-top:8px;"></div>
+    <div><button id="blNext">下一题</button>
+      <button id="blFinish">完成并汇入采集台</button>
+      <span class="hint" id="blProg"></span></div>
+    <div class="out" id="blOut">尚未载入阅卷队列。</div>
+  </div>
+</div>

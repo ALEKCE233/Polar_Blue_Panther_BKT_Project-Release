@@ -1,0 +1,24 @@
+{
+  "schema_version": "2.4.0",
+  "addon_type": "module_addon",
+  "addon_id": "pbp.merit_funnel",
+  "addon_name": "卓越漏斗 Merit-Funnel（大题→维度拆题 / 一键导入 BKT）",
+  "addon_version": "0.1.1",
+  "publisher": "PBP-OFFICIAL",
+  "official": true,
+  "signature": "PBP-OFFICIAL-MERIT-FUNNEL",
+  "compat_app": ">=2.4.2,<3.0.0",
+  "entry_point": "merit_funnel_engine.addon_entry:MeritFunnelAddon",
+  "registry_namespace": "pbp.addons.merit_funnel",
+  "dependencies": [],
+  "supported_plugins": {},
+  "can_disable": true,
+  "permissions": ["read_bkt_payload", "build_tracking_layout", "import_to_bkt"],
+  "description": "把一道大题按“维度(dimension)”拆细，每个维度只挂一个知识组块；最多每题 256 个维度。提供稀疏矩阵(教师视图)与每组块观测序列(BKT 视图)两份投影，并把维度真正落成主控的组块/项（一键导入 BKT）。Split one question into single-group dimensions; materialize them into the BKT console.",
+  "ui": {
+    "panel": "ui/panel.html",
+    "scripts": ["ui/panel.js"],
+    "kind": "panel",
+    "name": "卓越漏斗 Merit-Funnel"
+  }
+}

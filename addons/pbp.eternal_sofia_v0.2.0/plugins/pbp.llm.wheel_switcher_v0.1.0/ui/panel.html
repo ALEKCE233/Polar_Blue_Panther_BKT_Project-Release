@@ -1,0 +1,79 @@
+<div class="es-plugin" data-plugin-root>
+<style>
+  [data-plugin-root]{box-sizing:border-box;font-size:13px;color:#dce6f2;}
+  [data-plugin-root] *{box-sizing:border-box;}
+  [data-plugin-root] .ws-card{background:#0f1b33;border:1px solid #26395f;border-radius:8px;padding:12px;}
+  [data-plugin-root] .ws-name{font-size:14px;font-weight:700;color:#a9c2ef;}
+  [data-plugin-root] .ws-en{font-size:11px;color:#6f86ab;margin-bottom:6px;}
+  [data-plugin-root] .ws-note{font-size:11px;color:#8fa6c8;background:#10233f;border:1px solid #23406c;border-radius:6px;padding:6px 8px;margin:6px 0;}
+  [data-plugin-root] .ws-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:6px 0;}
+  [data-plugin-root] select{flex:1;min-width:180px;min-height:36px;background:#10233f;color:#dce6f2;border:1px solid #34578a;border-radius:6px;padding:0 8px;}
+  [data-plugin-root] label.chk{display:flex;align-items:center;gap:6px;font-size:12px;color:#b9cbe6;}
+  [data-plugin-root] button{min-height:38px;padding:0 12px;margin:4px 6px 4px 0;border-radius:8px;cursor:pointer;
+    border:1px solid #34578a;background:#1e3358;color:#dce6f2;}
+  [data-plugin-root] button.primary{background:#2f66b0;border-color:#3f7ccf;}
+  [data-plugin-root] button:disabled{opacity:.55;cursor:wait;}
+  [data-plugin-root] .st{font-size:11px;color:#8fa6c8;margin-top:6px;}
+  [data-plugin-root] table{width:100%;border-collapse:collapse;margin-top:8px;font-size:11px;}
+  [data-plugin-root] th,[data-plugin-root] td{border:1px solid #26395f;padding:4px 6px;text-align:left;vertical-align:top;}
+  [data-plugin-root] th{background:#12243f;color:#a9c2ef;font-weight:600;}
+  [data-plugin-root] .tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10px;white-space:nowrap;}
+  [data-plugin-root] .tag.ok{background:#143b29;color:#4ade80;}
+  [data-plugin-root] .tag.miss{background:#3b1f24;color:#ff8787;}
+  [data-plugin-root] .tag.local{background:#3a3414;color:#f0d060;}
+  [data-plugin-root] .cap{display:inline-block;padding:0 5px;border-radius:4px;font-size:10px;}
+  [data-plugin-root] .cap.text{background:#14304d;color:#7db4ff;}
+  [data-plugin-root] .cap.vision{background:#3d2a4d;color:#cf9bf0;}
+  [data-plugin-root] .cap.office{background:#2a3d2a;color:#9bd17f;}
+  [data-plugin-root] .log{font-size:11px;color:#b9cbe6;background:#0c1626;border:1px solid #23406c;border-radius:6px;
+    padding:6px 8px;margin-top:8px;max-height:200px;overflow:auto;white-space:pre-wrap;}
+</style>
+  <div class="ws-card">
+    <div class="ws-name">🧰 Wheel 自动交换器</div>
+    <div class="ws-en">Wheel Auto Switcher · 按所选模型切换 / 补齐 LLM 与视觉依赖</div>
+    <div class="ws-note">
+      说明：<b>llama_cpp 同一个 wheel 同时支持文本与视觉模型</b>（无 N 卡自动降 CPU）；
+      视觉模型仅额外需要 <b>Pillow</b>。本面板按模型展示所需 wheel、离线包与实际 import 状态，并可一键补齐。
+    </div>
+
+    <div class="ws-row">
+      <select id="wsModel"></select>
+      <label class="chk"><input type="checkbox" id="wsOffice"> 同时检查文档解析/导出依赖（reader / office）</label>
+    </div>
+    <div class="ws-row">
+      <button class="primary" id="wsCheck">🔍 检查 wheel / Check</button>
+      <button id="wsFill">⚡ 一键补齐 / Auto switch &amp; fill</button>
+      <button id="wsRefresh">刷新 / Refresh</button>
+    </div>
+
+    <div class="st" id="wsEnv">环境读取中…</div>
+    <table id="wsTable" style="display:none;">
+      <thead>
+        <tr>
+          <th>能力</th><th>依赖 / wheel</th><th>用途</th>
+          <th>离线包</th><th>当前环境可用</th>
+        </tr>
+      </thead>
+      <tbody id="wsTbody"></tbody>
+    </table>
+
+    <div class="ws-card" style="margin-top:10px;">
+      <div class="ws-name">⚡ GPU 加速变体（按 CPU 指令集 / CUDA 动态选择）</div>
+      <div class="ws-en">GPU llama variants · AVX / AVX2 / AVX-512 &amp; CUDA dynamic selection</div>
+      <div class="ws-note">
+        说明：<b>无需为 AVX/AVX2/AVX-512 分别准备 wheel</b>——纯 CPU wheel 内置 LLAMAFILE
+        运行时，会在加载时自动选择本机 CPU 指令集。GPU 版额外需要 <b>cu124 CUDA wheel +
+        cuBLAS/cudart 运行库</b>，并自动把 CPU 后端替换为 AVX2 安全的 LLAMAFILE 版（hybrid），
+        否则官方 CUDA wheel 在不支持 AVX-512 的机型上会一推理就崩。
+      </div>
+      <div id="wsVariant" class="st">GPU 变体状态读取中…</div>
+      <div class="ws-row">
+        <button class="primary" id="wsCheckVariant">🔍 检查 GPU 变体</button>
+        <button id="wsFillVariant">⚡ 一键补齐 GPU 变体</button>
+      </div>
+      <div class="log" id="wsVariantLog" style="display:none;"></div>
+    </div>
+
+    <div class="log" id="wsLog" style="display:none;"></div>
+  </div>
+</div>

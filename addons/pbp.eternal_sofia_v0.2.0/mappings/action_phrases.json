@@ -1,0 +1,23 @@
+{
+  "_comment": "等级 -> 确定性教学建议话术方向（rule_mapper 生成模板文案时使用，不经过模型）。中英双语。",
+  "mastered": {
+    "zh": "已稳定掌握，可安排拓展与保持性练习。",
+    "en": "Stably mastered; assign extension and maintenance practice."
+  },
+  "proficient": {
+    "zh": "基本掌握，建议通过适量练习巩固，注意易错点。",
+    "en": "Basically proficient; consolidate with moderate practice and watch for common errors."
+  },
+  "needs_help": {
+    "zh": "尚未掌握，建议降低难度、分解步骤并安排重点辅导。",
+    "en": "Not yet mastered; reduce difficulty, break into steps, and provide focused tutoring."
+  },
+  "class_weak_item": {
+    "zh": "该知识点班级平均掌握偏低，建议面向全班重新讲解。",
+    "en": "Class-wide mastery on this item is low; consider re-teaching to the whole class."
+  },
+  "at_risk": {
+    "zh": "该学生整体掌握偏低，建议列入重点关注名单。",
+    "en": "This student's overall mastery is low; add to the watch list."
+  }
+}

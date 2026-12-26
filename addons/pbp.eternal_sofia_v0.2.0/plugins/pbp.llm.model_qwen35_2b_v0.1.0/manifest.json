@@ -1,0 +1,20 @@
+{
+  "schema_version": "2.4.0",
+  "plugin_type": "assembly_plugin",
+  "plugin_id": "pbp.llm.model_qwen35_2b",
+  "plugin_name": "Qwen3.5-2B 模型（高精度）",
+  "plugin_name_en": "Qwen3.5-2B Model (High Accuracy)",
+  "plugin_version": "0.1.0",
+  "publisher": "PBP-OFFICIAL",
+  "official": true,
+  "signature": "PBP-OFFICIAL-MODEL-QWEN35-2B",
+  "host_addon": "pbp.eternal_sofia",
+  "entry_point": "model_qwen35_2b.runner:Qwen35Model",
+  "registry_namespace": "pbp.plugins.llm.model_qwen35_2b",
+  "ui": {
+    "panel": "ui/panel.html",
+    "scripts": ["ui/panel.js"],
+    "kind": "panel",
+    "name": "Qwen3.5-2B"
+  }
+}

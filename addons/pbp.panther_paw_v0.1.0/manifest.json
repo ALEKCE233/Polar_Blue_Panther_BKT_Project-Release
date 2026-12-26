@@ -1,0 +1,48 @@
+{
+  "schema_version": "2.4.0",
+  "addon_type": "module_addon",
+  "addon_id": "pbp.panther_paw",
+  "addon_name": "Panther-Paw 答题卡与阅卷采集外挂模组",
+  "addon_name_en": "Panther-Paw Answer Card & Marking Collector",
+  "addon_version": "0.1.0",
+  "publisher": "PBP-OFFICIAL",
+  "official": true,
+  "signature": "PBP-OFFICIAL-PANTHER-PAW",
+  "compat_app": ">=2.4.0,<3.0.0",
+  "entry_point": "paw_engine.addon_entry:PantherPawAddon",
+  "registry_namespace": "pbp.addons.panther_paw",
+  "dependencies": [
+    {
+      "addon_id": "pbp.python_runtime",
+      "version": ">=0.1.0,<1.0.0"
+    }
+  ],
+  "supported_plugins": {
+    "pbp.paw.omr_reader": ">=0.1.0,<1.0.0",
+    "pbp.paw.vendor_excel": ">=0.1.0,<1.0.0",
+    "pbp.paw.blind_grading": ">=0.2.0,<1.0.0"
+  },
+  "can_disable": true,
+  "permissions": [
+    "file_read_upload",
+    "file_write_export",
+    "spawn_subprocess",
+    "python_subprocess",
+    "read_bkt_payload"
+  ],
+  "ui": {
+    "panel": "ui/panel.html",
+    "scripts": [
+      "ui/panel.js"
+    ],
+    "kind": "panel",
+    "name": "Panther-Paw 采集台"
+  },
+  "wheels_dir": "offline_pkgs",
+  "pydeps": [
+    "opencv-python-headless",
+    "numpy",
+    "openpyxl",
+    "pandas"
+  ]
+}

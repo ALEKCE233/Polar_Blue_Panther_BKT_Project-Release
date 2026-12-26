@@ -1,0 +1,26 @@
+{
+  "schema_version": "2.4.0",
+  "addon_type": "module_addon",
+  "addon_id": "pbp.grey_box_addon",
+  "addon_name": "BKT 灰箱增强外挂模组",
+  "addon_version": "0.1.0",
+  "publisher": "PBP-OFFICIAL",
+  "official": true,
+  "signature": "PBP-OFFICIAL-GREY-BOX",
+  "compat_app": ">=2.4.0,<3.0.0",
+  "entry_point": "grey_box_engine.addon_entry:GreyBoxAddon",
+  "registry_namespace": "pbp.addons.grey_box",
+  "dependencies": [],
+  "linkages": [
+    {"addon_id": "pbp.primary_school_bridge", "capability": "assess_level 五档等级重标注；桥接缺失时静默跳过（软联动，可切断）"}
+  ],
+  "supported_plugins": {},
+  "can_disable": true,
+  "permissions": ["read_bkt_payload", "call_bkt_core", "modify_output"],
+  "ui": {
+    "panel": "ui/panel.html",
+    "scripts": ["ui/panel.js"],
+    "kind": "panel",
+    "name": "灰箱参数控制台 Grey-Box Console"
+  }
+}

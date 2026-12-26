@@ -1,0 +1,31 @@
+{
+  "_comment": "掌握概率 -> 等级阈值表（确定性，非 AI）。默认采用三档口径：P>=0.80 熟练掌握；0.40<=P<0.80 基本掌握；P<0.40 未掌握。该口径与企划案 §1.1 数据流图及验收 E7（0.85 熟练 / 0.55 基本掌握 / 0.30 未掌握）一致。若需要四档细分，可参考同目录 grade_thresholds_4band.example.json。",
+  "bands": [
+    {
+      "min": 0.80,
+      "grade_key": "mastered",
+      "grade_label": "熟练掌握",
+      "grade_label_en": "Mastered",
+      "recommended_action": "保持",
+      "recommended_action_en": "Maintain"
+    },
+    {
+      "min": 0.40,
+      "grade_key": "proficient",
+      "grade_label": "基本掌握",
+      "grade_label_en": "Proficient",
+      "recommended_action": "巩固",
+      "recommended_action_en": "Consolidate"
+    },
+    {
+      "min": 0.00,
+      "grade_key": "needs_help",
+      "grade_label": "未掌握",
+      "grade_label_en": "Needs Help",
+      "recommended_action": "重点关注",
+      "recommended_action_en": "Focused tutoring"
+    }
+  ],
+  "weak_item_avg_below": 0.40,
+  "at_risk_student_avg_below": 0.40
+}

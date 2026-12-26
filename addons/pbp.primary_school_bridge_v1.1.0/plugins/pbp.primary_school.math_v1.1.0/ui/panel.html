@@ -1,0 +1,32 @@
+<!--
+  panel.html —— 小学数学 BKT 插件独立面板
+  由宿主「小学课标学科配置」统一面板下拉选中后注入。
+  知识组块与预警规则由本插件的 panel.js 通过带 plugin_id 的 invoke 调用渲染。
+-->
+<div class="addon-panel ps-subject" data-plugin-root>
+  <div class="addon-panel-hd">
+    <h4 class="ps-title">🔢 小学数学 BKT 配置</h4>
+    <div class="addon-en">Primary Math BKT</div>
+  </div>
+  <div class="ps-section">
+    <div class="ps-section-title">📚 知识组块 <span class="ps-en">Knowledge Blocks</span></div>
+    <div class="ps-blocks" data-ps="blocks"><span class="ps-en">加载中…</span></div>
+  </div>
+  <div class="ps-section">
+    <div class="ps-section-title">📊 学生学情等级分布（五档）<span class="ps-en">Five-Tier Mastery Distribution</span></div>
+    <div class="ps-dist" data-ps="dist"><span class="ps-en">请先完成一轮 BKT 计算…</span></div>
+  </div>
+  <div class="ps-section">
+    <div class="ps-section-title">⚠️ 学科预警规则 <span class="ps-en">Subject Alert Rules</span></div>
+    <div class="ps-alerts" data-ps="alerts"><span class="ps-en">加载中…</span></div>
+  </div>
+  <div class="ps-section">
+    <div class="ps-section-title">🎯 核心素养维度 <span class="ps-en">Core Literacy Dimensions</span></div>
+    <div class="ps-literacy" data-ps="literacy"><span class="ps-en">请先完成一轮 BKT 计算…</span></div>
+  </div>
+  <div class="ps-section" data-ps="gbSection" style="display:none;">
+    <div class="ps-section-title">🔍 灰箱联动 · 素养置信度 <span class="ps-en">Grey-Box Confidence</span></div>
+    <div class="ps-greybox" data-ps="greybox"></div>
+  </div>
+  <div class="ps-state addon-state" data-ps="state"></div>
+</div>

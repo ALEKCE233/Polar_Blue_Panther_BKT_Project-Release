@@ -1,0 +1,20 @@
+{
+  "schema_version": "2.4.0",
+  "plugin_type": "assembly_plugin",
+  "plugin_id": "pbp.llm.model_qwen3_vl_2b",
+  "plugin_name": "Qwen3-VL-2B 视觉模型（低配）",
+  "plugin_name_en": "Qwen3-VL-2B Vision Model (Low Spec)",
+  "plugin_version": "0.1.0",
+  "publisher": "PBP-OFFICIAL",
+  "official": true,
+  "signature": "PBP-OFFICIAL-MODEL-QWEN3-VL-2B",
+  "host_addon": "pbp.eternal_sofia",
+  "entry_point": "model_qwen3_vl_2b.runner:Qwen3VlModel",
+  "registry_namespace": "pbp.plugins.llm.model_qwen3_vl_2b",
+  "ui": {
+    "panel": "",
+    "scripts": [],
+    "kind": "model",
+    "name": "Qwen3-VL-2B（低配视觉）"
+  }
+}

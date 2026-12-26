@@ -1,0 +1,26 @@
+<div class="es-plugin" data-plugin-root>
+<style>
+  [data-plugin-root]{box-sizing:border-box;font-size:13px;color:#dce6f2;}
+  [data-plugin-root] *{box-sizing:border-box;}
+  [data-plugin-root] .mp-card{background:#0f1b33;border:1px solid #26395f;border-radius:8px;padding:10px;}
+  [data-plugin-root] h4{margin:0 0 8px;color:#a9c2ef;font-size:13px;}
+  [data-plugin-root] .en{font-size:10px;color:#6f86ab;font-weight:400;}
+  [data-plugin-root] input[type=file]{font-size:11px;color:#a9c2ef;margin:6px 0;max-width:100%;}
+  [data-plugin-root] button{min-height:38px;padding:0 12px;margin:4px 6px 0 0;border-radius:8px;cursor:pointer;
+    border:1px solid #34578a;background:#1e3358;color:#dce6f2;}
+  [data-plugin-root] button.primary{background:#2f66b0;border-color:#3f7ccf;}
+  [data-plugin-root] .out{background:#0c1628;border:1px solid #24385e;border-radius:8px;padding:8px;
+    font-size:12px;white-space:pre-wrap;word-break:break-word;min-height:44px;max-height:240px;overflow:auto;margin-top:8px;}
+  [data-plugin-root] .hint{font-size:10px;color:#6f86ab;margin-top:6px;}
+</style>
+  <div class="mp-card">
+    <h4>📄 通用文件阅读器 <span class="en">File Reader（Word/Excel/PPT）</span></h4>
+    <input type="file" id="rdFile" accept=".docx,.xlsx,.pptx">
+    <div>
+      <button class="primary" id="rdParse">解析并预览</button>
+      <button id="rdJson">下载解析 JSON</button>
+    </div>
+    <div class="out" id="rdOut">选择一个 Word / Excel / PPT 文件，自动提取学生与知识点。</div>
+    <div class="hint">本插件仅做结构解析，不做正误推断；无表格时 PPT 仅提取文字。</div>
+  </div>
+</div>

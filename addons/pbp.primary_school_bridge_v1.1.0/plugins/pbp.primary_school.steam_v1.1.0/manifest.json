@@ -1,0 +1,21 @@
+{
+  "schema_version": "2.4.0",
+  "plugin_type": "assembly_plugin",
+  "plugin_id": "pbp.primary_school.steam",
+  "plugin_name": "小学 STEAM 跨学科 BKT 模组插件",
+  "plugin_version": "1.1.0",
+  "publisher": "PBP-OFFICIAL",
+  "official": true,
+  "signature": "PBP-OFFICIAL-PRIMARY-SCHOOL-STEAM",
+  "host_addon": "pbp.primary_school_bridge",
+  "entry_point": "steam_strategies.runner:SteamStrategies",
+  "registry_namespace": "pbp.plugins.primary_school.steam",
+  "ui": {
+    "panel": "ui/panel.html",
+    "scripts": [
+      "ui/panel.js"
+    ],
+    "kind": "panel",
+    "name": "STEAM 跨学科"
+  }
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.4.0",
+  "plugin_type": "assembly_plugin",
+  "plugin_id": "pbp.paw.vendor_excel",
+  "plugin_name": "学校阅卷系统 Excel 适配",
+  "plugin_name_en": "School Grading-System Excel Adapter",
+  "plugin_version": "0.1.0",
+  "publisher": "PBP-OFFICIAL",
+  "official": true,
+  "signature": "PBP-OFFICIAL-PAW-VENDOR-EXCEL",
+  "host_addon": "pbp.panther_paw",
+  "entry_point": "vendor_excel.runner:VendorExcel",
+  "registry_namespace": "pbp.plugins.paw.vendor_excel",
+  "ui": {
+    "panel": "ui/panel.html",
+    "scripts": [
+      "ui/panel.js"
+    ],
+    "kind": "panel",
+    "name": "阅卷表 Excel"
+  }
+}

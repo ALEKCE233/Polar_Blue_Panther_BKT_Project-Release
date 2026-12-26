@@ -1,0 +1,35 @@
+<div class="es-plugin" data-plugin-root>
+<style>
+  [data-plugin-root]{box-sizing:border-box;font-size:13px;color:#dce6f2;}
+  [data-plugin-root] *{box-sizing:border-box;}
+  [data-plugin-root] .mp-card{background:#0f1b33;border:1px solid #26395f;border-radius:8px;padding:10px;}
+  [data-plugin-root] h4{margin:0 0 8px;color:#a9c2ef;font-size:13px;}
+  [data-plugin-root] .en{font-size:10px;color:#6f86ab;font-weight:400;}
+  [data-plugin-root] .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0;}
+  [data-plugin-root] select,input[type=text]{min-height:38px;background:#0e1830;border:1px solid #2f4771;
+    border-radius:8px;color:#dce6f2;padding:0 8px;font-size:12px;}
+  [data-plugin-root] button{min-height:38px;padding:0 12px;border-radius:8px;cursor:pointer;
+    border:1px solid #34578a;background:#1e3358;color:#dce6f2;}
+  [data-plugin-root] button.primary{background:#2f66b0;border-color:#3f7ccf;}
+  [data-plugin-root] label{display:flex;align-items:center;gap:5px;font-size:11px;}
+  [data-plugin-root] .st{font-size:11px;color:#8fa6c8;margin-top:6px;}
+  [data-plugin-root] .hint{font-size:10px;color:#6f86ab;margin-top:6px;}
+</style>
+  <div class="mp-card">
+    <h4>📊 Aioffice 办公文档生成 <span class="en">Word / Excel / PPT</span></h4>
+    <div class="row">
+      <select id="ofFmt">
+        <option value="docx">Word (.docx) 学情报告</option>
+        <option value="xlsx">Excel (.xlsx) 概率矩阵</option>
+        <option value="pptx">PPT (.pptx) 教学汇报</option>
+      </select>
+      <input type="text" id="ofName" placeholder="文件名（可选）">
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="ofAI"> 含 AI 受控润色段落</label>
+      <button class="primary" id="ofGen">生成并下载</button>
+    </div>
+    <div class="st" id="ofSt">基于当前 BKT 计算结果生成。</div>
+    <div class="hint">Excel 含条件格式（绿≥0.8 / 黄≥0.4 / 红&lt;0.4）；PPT 含知识点柱状图。</div>
+  </div>
+</div>

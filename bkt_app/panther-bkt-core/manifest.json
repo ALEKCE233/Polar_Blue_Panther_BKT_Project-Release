@@ -1,0 +1,24 @@
+{
+  "kind": "pbp.kernel_core",
+  "core_id": "panther-bkt-core",
+  "core_name": "Panther BKT Core",
+  "core_version": "2.4.4",
+  "api_port": 5001,
+  "entry_cli": "core_cli.py",
+  "entry_serve": "bkt_core_server.py",
+  "license": "Polar Blue Panther Proprietary License (closed-source)",
+  "python_baseline": "3.12",
+  "bktcommand": {
+    "available": true,
+    "run": true,
+    "serve": true,
+    "info": true,
+    "select": true
+  },
+  "algorithm": {
+    "name": "Bayesian Knowledge Tracing",
+    "params_frozen": true,
+    "version": "v1.0-frozen",
+    "note": "BKT 四参数与 EM 算法体自 v1 冻结，v2.4.2 零改动"
+  }
+}

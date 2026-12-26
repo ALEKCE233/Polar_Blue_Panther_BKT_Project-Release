@@ -1,0 +1,102 @@
+<div class="es-plugin" data-plugin-root>
+<style>
+  [data-plugin-root]{box-sizing:border-box;font-size:13px;color:#dce6f2;}
+  [data-plugin-root] *{box-sizing:border-box;}
+  [data-plugin-root] .mp-card{background:#0f1b33;border:1px solid #26395f;border-radius:8px;padding:10px;margin-bottom:10px;}
+  [data-plugin-root] h4{margin:0 0 6px;color:#c4b5fd;font-size:13px;}
+  [data-plugin-root] .en{font-size:10px;color:#6f86ab;font-weight:400;}
+  [data-plugin-root] select,[data-plugin-root] input[type=text]{background:#0c1628;border:1px solid #34578a;color:#dce6f2;border-radius:6px;padding:6px 8px;font-size:12px;width:100%;}
+  [data-plugin-root] input[type=file]{font-size:11px;color:#a9c2ef;margin:6px 0;max-width:100%;}
+  [data-plugin-root] button{min-height:38px;padding:0 12px;margin:4px 6px 0 0;border-radius:8px;cursor:pointer;border:1px solid #34578a;background:#1e3358;color:#dce6f2;}
+  [data-plugin-root] button.primary{background:#6d28d9;border-color:#7c3aed;color:#fff;}
+  [data-plugin-root] button:disabled{opacity:.45;cursor:not-allowed;}
+  [data-plugin-root] .out{background:#0c1628;border:1px solid #24385e;border-radius:8px;padding:8px;font-size:12px;white-space:pre-wrap;word-break:break-word;min-height:44px;max-height:260px;overflow:auto;margin-top:8px;}
+  [data-plugin-root] .hint{font-size:10px;color:#6f86ab;margin-top:6px;}
+  [data-plugin-root] .warn{background:#2a2210;border:1px solid #6b5318;color:#f5d98a;border-radius:6px;padding:8px;font-size:11px;margin-bottom:10px;}
+  [data-plugin-root] .pbar{height:8px;background:#0c1628;border:1px solid #24385e;border-radius:4px;overflow:hidden;margin:8px 0;}
+  [data-plugin-root] .pfill{height:100%;background:#7c3aed;width:0;transition:width .3s;}
+  [data-plugin-root] .tag{display:inline-block;padding:2px 8px;border-radius:10px;font-size:10px;font-weight:700;margin-left:6px;}
+  [data-plugin-root] .tag.vis{background:#ede9fe;color:#6d28d9;}
+  [data-plugin-root] .tag.off{background:#1e293b;color:#94a3b8;}
+  [data-plugin-root] table{border-collapse:collapse;width:100%;font-size:12px;margin-top:6px;}
+  [data-plugin-root] th,[data-plugin-root] td{border:1px solid #24385e;padding:4px 6px;text-align:center;}
+  [data-plugin-root] td.cell{cursor:pointer;min-width:40px;}
+  [data-plugin-root] td.low{background:#3a1d1d;color:#fca5a5;}
+  [data-plugin-root] td.s1{color:#86efac;}
+  [data-plugin-root] td.s0{color:#fca5a5;}
+  [data-plugin-root] td.sn{color:#94a3b8;}
+  [data-plugin-root] .eye-raw{margin-top:0;border:1px solid #26395f;border-radius:8px;background:#0c1628;}
+  [data-plugin-root] .eye-raw summary{cursor:pointer;padding:8px 10px;font-size:12px;color:#a9c2ef;outline:none;list-style:none;}
+  [data-plugin-root] .eye-raw summary::-webkit-details-marker{display:none;}
+  [data-plugin-root] .eye-raw[open] summary{border-bottom:1px solid #24385e;}
+  [data-plugin-root] .eye-warn{margin:8px 10px 0;padding:8px 10px;border:1px solid #6e4a1e;background:#2a1d10;border-radius:6px;color:#ffc46b;font-size:11px;line-height:1.5;}
+  [data-plugin-root] .eye-warn .en{color:#d8b48a;font-size:10px;margin-top:4px;}
+  [data-plugin-root] .eye-filelist{display:flex;flex-wrap:wrap;gap:8px;margin:8px 0;}
+  [data-plugin-root] .eye-thumb{position:relative;width:90px;}
+  [data-plugin-root] .eye-thumb img{width:90px;height:90px;object-fit:cover;border:1px solid #34578a;border-radius:6px;display:block;background:#0c1628;}
+  [data-plugin-root] .eye-thumb .x{position:absolute;top:3px;right:3px;width:22px;height:22px;min-height:22px;line-height:1;padding:0;margin:0;border-radius:50%;background:#7f1d1d;color:#fff;border:1px solid #ef4444;font-size:12px;}
+  [data-plugin-root] .eye-thumb .nm{font-size:10px;color:#8ea6cf;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin-top:2px;}
+  [data-plugin-root] button.danger{border-color:#7f1d1d;background:#3b1414;color:#fca5a5;}
+</style>
+  <div class="mp-card">
+    <h4>🔍 Eye-Of-Sleuth 侦探之眼 <span class="en">VLM 拍照阅卷（离线批处理）</span></h4>
+    <div class="warn">⚠️ VLM 适合日常随堂、低年级、主观题批改痕迹识别；正式大考客观题建议用 Panther-Paw 答题卡 OMR（更快、更准）。</div>
+    <div style="display:flex;gap:8px;align-items:center;flex-wrap:wrap;">
+      <select id="eyeModel" style="flex:1;min-width:220px;"></select>
+      <span id="eyeCap" class="tag off">未加载</span>
+      <button class="primary" id="eyeLoad">加载视觉模型</button>
+      <button id="eyeUnload" disabled>卸载模型</button>
+    </div>
+    <div class="hint">模型列表来自 Eternal-Sofia 宿主；视觉模型（Qwen3-VL / Qwen2.5-VL）需同时放置 GGUF 与 mmproj，缺文件会被禁用。</div>
+  </div>
+
+  <div class="mp-card">
+    <h4>📋 小测配置 <span class="en">Assessment（可选题号）</span></h4>
+    <input type="text" id="eyeItems" placeholder="预期题号，逗号分隔，如 Q1,Q2,Q3（留空则不做题号范围校验）">
+    <div class="hint">题号、答案 key、题目↔KC 映射用于结构化校验；此处仅需填写要识别的题号。</div>
+  </div>
+
+  <div class="mp-card">
+    <h4>① 上传卷面照片 <span class="en">Upload（可多选，自动压缩到 1024px）</span></h4>
+    <input type="file" id="eyeFiles" multiple accept="image/*" capture="environment">
+    <div id="eyeFileList" class="eye-filelist"></div>
+    <div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap;">
+      <div id="eyeFileCount" class="hint" style="margin:0;">未选择文件</div>
+      <button class="danger" id="eyeClear" style="min-height:30px;" disabled>清空全部</button>
+    </div>
+  </div>
+
+  <div class="mp-card">
+    <h4>② 后台批量识别 <span class="en">Offline Batch（可切走标签页）</span></h4>
+    <div class="pbar"><div class="pfill" id="eyePfill"></div></div>
+    <div id="eyeProg" class="hint">空闲</div>
+    <button class="primary" id="eyeStart" disabled>开始识别</button>
+    <button id="eyePause" disabled>暂停</button>
+    <button id="eyeResume" disabled>继续</button>
+    <button id="eyeStop" disabled>停止</button>
+    <button id="eyeRerun" disabled>只重跑低置信</button>
+  </div>
+
+  <div class="mp-card">
+    <h4>③ 预览纠错 <span class="en">Review（红=低置信，点击格子循环 0/1/空）</span></h4>
+    <div id="eyePreview" class="out">识别完成后，结果将在此显示；低置信度格子可点击切换 0/1/空。</div>
+    <button class="primary" id="eyeConfirm" disabled>✅ 确认并导出 BKT 记录</button>
+  </div>
+
+  <div class="mp-card">
+    <h4>④ 任务输出 <span class="en">Task Output（错误明细 / 原始返回）</span></h4>
+    <div id="eyeErrors" class="out" style="color:#fca5a5;">暂无任务输出。识别失败时，这里会显示每张图片的具体错误原因。</div>
+  </div>
+
+  <div class="mp-card">
+    <h4>⑤ 模型原始输出 <span class="en">Raw Model Output</span></h4>
+    <details class="eye-raw">
+      <summary>🔍 查看模型原始输出（未校验 · AI 生成）/ View raw model output (unvalidated · AI-generated)</summary>
+      <div class="eye-warn">
+        ⚠️ 内容辨识提示：以下为 AI 模型生成的<b>原始文本，未经系统后置校验</b>，可能包含越界评价、主观推测或与数据不符的表述，仅供教师参考，请勿直接作为学生评价依据。
+        <div class="en">AI-generated content notice: the following is raw model output shown WITHOUT post-validation; it may contain unsupported, subjective or off-topic statements. For reference only — do not use it directly as a student evaluation.</div>
+      </div>
+      <div class="out" id="eyeRaw" style="margin:8px 10px 10px;color:#c9d8ef;">尚无模型原始输出。完成一次识别后，可在此查看未校验的完整模型文本。</div>
+    </details>
+  </div>
+</div>

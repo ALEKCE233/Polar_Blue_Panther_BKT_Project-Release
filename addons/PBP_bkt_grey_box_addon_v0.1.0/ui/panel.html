@@ -1,0 +1,57 @@
+<!--
+  BKT 灰箱增强模组 · 操作面板（v2.4.1 UI 桥接）
+  本片段由主程序在 ModuleAddons 标签页内注入；仅允许使用 PBPAddon 桥接，
+  不直接访问主程序内部状态、不操作其它模组界面。
+-->
+<div class="addon-panel" data-addon="pbp.grey_box_addon">
+  <div class="addon-panel-head">
+    <span class="addon-panel-title">🎲 BKT 灰箱增强模组</span>
+    <span class="addon-panel-sub">Grey-Box Enhancement · 受控噪声注入</span>
+  </div>
+
+  <div class="addon-field">
+    <label for="gbSeed">种子 Seed
+      <span class="addon-en">Random seed（复现实验结果时保持固定）</span></label>
+    <div style="display:flex;gap:12px;align-items:center;">
+      <input type="number" id="gbSeed" class="addon-input" value="42" step="1" min="0" style="flex:1;">
+      <label style="display:flex;align-items:center;gap:4px;white-space:nowrap;">
+        <input type="checkbox" id="gbRandomSeed"> 随机
+      </label>
+    </div>
+  </div>
+
+  <div class="addon-field">
+    <label for="gbAlpha">噪声强度 Alpha = <b id="gbAlphaVal">0.30</b>
+      <span class="addon-en">Noise intensity（0=白箱零扰动，越大越模糊）</span></label>
+    <input type="range" id="gbAlpha" class="addon-range" min="0" max="1" step="0.01" value="0.3">
+  </div>
+
+  <div class="addon-field">
+    <label for="gbMode">运行模式 Mode
+      <span class="addon-en">white_box=零扰动直通；grey_box=三层注入</span></label>
+    <select id="gbMode" class="addon-input">
+      <option value="grey_box">grey_box 灰箱</option>
+      <option value="white_box">white_box 白箱</option>
+    </select>
+  </div>
+
+  <div class="addon-row">
+    <button type="button" class="btn cfg-btn" id="gbApply">应用参数 Apply</button>
+    <button type="button" class="btn cfg-btn" id="gbRefresh">读取当前状态 Read state</button>
+  </div>
+
+  <div class="addon-state" id="gbState">正在读取当前状态…</div>
+
+  <div class="addon-row">
+    <button type="button" class="btn cfg-btn" id="gbRun">▶ 运行灰箱计算 Run grey-box</button>
+  </div>
+  <div class="addon-state" id="gbResult">
+    尚未运行。先在主界面配置学生与作答数据，然后点击上方按钮，即可在本面板查看灰箱结果。
+    <span class="addon-en">Not run yet. Configure students and answers in the main view first, then click the button above to see the grey-box result here.</span>
+  </div>
+
+  <div class="addon-hint">
+    「运行灰箱计算」直接对当前控制台的学生数据调用灰箱引擎（数据层 / 参数层 / 输出层三层受控注入），
+    不会改动主界面的标准 BKT 结果；白箱模式（Alpha=0）结果与主程序逐位一致。
+  </div>
+</div>

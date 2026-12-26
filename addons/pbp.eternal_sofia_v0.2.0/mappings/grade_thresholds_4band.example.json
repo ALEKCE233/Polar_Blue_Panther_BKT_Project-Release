@@ -1,0 +1,11 @@
+{
+  "_comment": "四档细分示例（默认不启用）。切换方法：用本文件内容覆盖 grade_thresholds.json 的 bands。注意：四档口径下 0.55 会判为“待加强”，与三档验收口径 E7 不同，这是预期的教研细分，不是缺陷。",
+  "bands": [
+    { "min": 0.80, "grade_key": "mastered", "grade_label": "熟练掌握", "grade_label_en": "Mastered", "recommended_action": "保持", "recommended_action_en": "Maintain" },
+    { "min": 0.60, "grade_key": "proficient", "grade_label": "基本掌握", "grade_label_en": "Proficient", "recommended_action": "巩固", "recommended_action_en": "Consolidate" },
+    { "min": 0.40, "grade_key": "developing", "grade_label": "待加强", "grade_label_en": "Developing", "recommended_action": "辅导", "recommended_action_en": "Tutoring" },
+    { "min": 0.00, "grade_key": "needs_help", "grade_label": "未掌握", "grade_label_en": "Needs Help", "recommended_action": "重点关注", "recommended_action_en": "Focused tutoring" }
+  ],
+  "weak_item_avg_below": 0.40,
+  "at_risk_student_avg_below": 0.40
+}

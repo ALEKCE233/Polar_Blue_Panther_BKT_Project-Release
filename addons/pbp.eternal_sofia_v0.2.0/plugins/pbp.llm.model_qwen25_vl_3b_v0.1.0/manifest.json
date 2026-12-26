@@ -1,0 +1,20 @@
+{
+  "schema_version": "2.4.0",
+  "plugin_type": "assembly_plugin",
+  "plugin_id": "pbp.llm.model_qwen25_vl_3b",
+  "plugin_name": "Qwen2.5-VL-3B 视觉模型（高配）",
+  "plugin_name_en": "Qwen2.5-VL-3B Vision Model (High Spec)",
+  "plugin_version": "0.1.0",
+  "publisher": "PBP-OFFICIAL",
+  "official": true,
+  "signature": "PBP-OFFICIAL-MODEL-QWEN25-VL-3B",
+  "host_addon": "pbp.eternal_sofia",
+  "entry_point": "model_qwen25_vl_3b.runner:Qwen25VlModel",
+  "registry_namespace": "pbp.plugins.llm.model_qwen25_vl_3b",
+  "ui": {
+    "panel": "",
+    "scripts": [],
+    "kind": "model",
+    "name": "Qwen2.5-VL-3B（高配视觉）"
+  }
+}

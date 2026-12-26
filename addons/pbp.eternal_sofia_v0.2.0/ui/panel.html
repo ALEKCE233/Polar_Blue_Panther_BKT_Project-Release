@@ -1,0 +1,310 @@
+﻿<div class="es-panel" data-addon="pbp.eternal_sofia">
+<style>
+  [data-addon="pbp.eternal_sofia"]{box-sizing:border-box;font-size:13px;line-height:1.55;
+    color:#dce6f2;font-family:inherit;}
+  [data-addon="pbp.eternal_sofia"] *{box-sizing:border-box;}
+  [data-addon="pbp.eternal_sofia"] .es-hd{display:flex;align-items:center;gap:10px;
+    padding:10px 12px;background:linear-gradient(135deg,#1b2a4a,#14203a);border:1px solid #2d4b7a;
+    border-radius:10px;margin-bottom:10px;}
+  [data-addon="pbp.eternal_sofia"] .es-hd img{width:38px;height:38px;border-radius:8px;object-fit:cover;}
+  [data-addon="pbp.eternal_sofia"] .es-hd .t{font-size:15px;font-weight:700;}
+  [data-addon="pbp.eternal_sofia"] .es-hd .s{font-size:11px;color:#8fa6c8;}
+  [data-addon="pbp.eternal_sofia"] .dot{display:inline-block;width:9px;height:9px;border-radius:50%;
+    margin-right:6px;background:#7a8aa6;vertical-align:middle;}
+  [data-addon="pbp.eternal_sofia"] .dot.on{background:#37d67a;box-shadow:0 0 6px #37d67a;}
+  [data-addon="pbp.eternal_sofia"] .dot.err{background:#ff6b6b;}
+  [data-addon="pbp.eternal_sofia"] .es-card{background:#13203a;border:1px solid #26395f;border-radius:10px;
+    padding:10px 12px;margin-bottom:10px;}
+  [data-addon="pbp.eternal_sofia"] .es-card h4{margin:0 0 8px;font-size:13px;color:#a9c2ef;display:flex;
+    justify-content:space-between;align-items:center;}
+  [data-addon="pbp.eternal_sofia"] .es-en{font-size:10px;color:#6f86ab;font-weight:400;}
+  [data-addon="pbp.eternal_sofia"] .row{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:6px 0;}
+  [data-addon="pbp.eternal_sofia"] label.lbl{display:block;font-size:11px;color:#8fa6c8;margin:6px 0 2px;}
+  [data-addon="pbp.eternal_sofia"] button{min-height:38px;padding:0 12px;border-radius:8px;cursor:pointer;
+    border:1px solid #34578a;background:#1e3358;color:#dce6f2;font-size:12px;transition:.15s;}
+  [data-addon="pbp.eternal_sofia"] button:hover{background:#274678;}
+  [data-addon="pbp.eternal_sofia"] button.primary{background:#2f66b0;border-color:#3f7ccf;}
+  [data-addon="pbp.eternal_sofia"] button.primary:hover{background:#3a78c8;}
+  [data-addon="pbp.eternal_sofia"] button:disabled{opacity:.45;cursor:not-allowed;}
+  [data-addon="pbp.eternal_sofia"] select,input[type=text]{min-height:38px;background:#0e1830;
+    border:1px solid #2f4771;border-radius:8px;color:#dce6f2;padding:0 8px;font-size:12px;}
+  [data-addon="pbp.eternal_sofia"] input[type=file]{font-size:11px;color:#a9c2ef;max-width:100%;}
+  [data-addon="pbp.eternal_sofia"] .es-model{display:flex;align-items:center;gap:8px;border:1px solid #26395f;
+    border-radius:8px;padding:8px;margin:6px 0;background:#0f1b33;}
+  [data-addon="pbp.eternal_sofia"] .es-model input{margin:0;}
+  [data-addon="pbp.eternal_sofia"] .es-model .meta{flex:1;font-size:11px;}
+  [data-addon="pbp.eternal_sofia"] .es-model .name{font-weight:600;font-size:12px;}
+  [data-addon="pbp.eternal_sofia"] .tag{display:inline-block;padding:1px 7px;border-radius:10px;font-size:10px;
+    margin-left:4px;}
+  [data-addon="pbp.eternal_sofia"] .tag.ok{background:#143b29;color:#4ade80;}
+  [data-addon="pbp.eternal_sofia"] .tag.miss{background:#3b1f24;color:#ff8787;}
+  [data-addon="pbp.eternal_sofia"] .tag.cur{background:#14304d;color:#7db4ff;}
+  [data-addon="pbp.eternal_sofia"] .out{background:#0c1628;border:1px solid #24385e;border-radius:8px;
+    padding:9px;font-size:12px;white-space:pre-wrap;word-break:break-word;min-height:54px;max-height:240px;overflow:auto;}
+  [data-addon="pbp.eternal_sofia"] .badge{display:inline-block;padding:2px 8px;border-radius:6px;font-size:10px;margin-left:6px;}
+  [data-addon="pbp.eternal_sofia"] .badge.det{background:#143b29;color:#4ade80;}
+  [data-addon="pbp.eternal_sofia"] .badge.llm{background:#14304d;color:#7db4ff;}
+  [data-addon="pbp.eternal_sofia"] .badge.fb{background:#4a3414;color:#ffc46b;}
+  [data-addon="pbp.eternal_sofia"] .state{font-size:11px;color:#8fa6c8;margin-top:6px;}
+  [data-addon="pbp.eternal_sofia"] .state.err{color:#ff8787;}
+  [data-addon="pbp.eternal_sofia"] .kv{display:grid;grid-template-columns:116px 1fr;gap:3px 8px;font-size:11px;}
+  [data-addon="pbp.eternal_sofia"] .kv b{color:#a9c2ef;font-weight:600;}
+  [data-addon="pbp.eternal_sofia"] .mini{width:100%;border-collapse:collapse;font-size:11px;margin-top:6px;}
+  [data-addon="pbp.eternal_sofia"] .mini th,.mini td{border:1px solid #26395f;padding:3px 6px;text-align:left;}
+  [data-addon="pbp.eternal_sofia"] .mini .w{color:#ff8787;}
+  [data-addon="pbp.eternal_sofia"] .hint{font-size:10px;color:#6f86ab;margin-top:6px;}
+  [data-addon="pbp.eternal_sofia"] .seg{display:flex;gap:14px;font-size:12px;}
+  [data-addon="pbp.eternal_sofia"] .seg label{display:flex;align-items:center;gap:5px;min-height:38px;}
+  [data-addon="pbp.eternal_sofia"] .es-envbar{border-radius:8px;padding:8px 10px;font-size:12px;
+    border:1px solid #2f4771;background:#0f1b33;color:#a9c2ef;}
+  [data-addon="pbp.eternal_sofia"] .es-envbar.ok{background:#10281c;border-color:#1e5638;color:#7be0a5;}
+  [data-addon="pbp.eternal_sofia"] .es-envbar.shield{background:#102133;border-color:#274a73;color:#8fc1ff;}
+  [data-addon="pbp.eternal_sofia"] .es-envbar.dead{background:#2a1418;border-color:#6e2a33;color:#ff9b9b;}
+  [data-addon="pbp.eternal_sofia"] .mini td.y{color:#4ade80;}
+  [data-addon="pbp.eternal_sofia"] .mini td.n{color:#ff8787;}
+  [data-addon="pbp.eternal_sofia"] .mini td.g{color:#7db4ff;}
+  [data-addon="pbp.eternal_sofia"] .es-raw{margin-top:8px;border:1px solid #26395f;
+    border-radius:8px;background:#0c1628;}
+  [data-addon="pbp.eternal_sofia"] .es-raw summary{cursor:pointer;padding:8px 10px;
+    font-size:12px;color:#a9c2ef;outline:none;list-style:none;}
+  [data-addon="pbp.eternal_sofia"] .es-raw summary::-webkit-details-marker{display:none;}
+  [data-addon="pbp.eternal_sofia"] .es-raw[open] summary{border-bottom:1px solid #24385e;}
+  [data-addon="pbp.eternal_sofia"] .es-warn{margin:8px 10px 0;padding:8px 10px;
+    border:1px solid #6e4a1e;background:#2a1d10;border-radius:6px;color:#ffc46b;
+    font-size:11px;line-height:1.5;}
+  [data-addon="pbp.eternal_sofia"] .es-warn .en{color:#c9a06a;margin-top:4px;}
+  [data-addon="pbp.eternal_sofia"] .es-genhint{display:none;margin-top:6px;color:#ffc46b;
+    font-size:11px;border:1px solid #6e4a1e;background:#2a1d10;border-radius:6px;padding:6px 8px;}
+  [data-addon="pbp.eternal_sofia"] .es-genhint .en{color:#c9a06a;}
+  /* v2.4.1 思考按钮（可开关）与独立思考面板 */
+  [data-addon="pbp.eternal_sofia"] button.think{border-style:dashed;}
+  [data-addon="pbp.eternal_sofia"] button.think.on{background:#35451c;border-color:#6f9139;
+    color:#d7e8a0;font-style:normal;}
+  [data-addon="pbp.eternal_sofia"] button.think:disabled{opacity:.4;cursor:not-allowed;}
+  [data-addon="pbp.eternal_sofia"] .es-think{display:none;margin:8px 0;border:1px solid #3f4f22;
+    border-radius:8px;background:#151c0d;}
+  [data-addon="pbp.eternal_sofia"] .es-think .es-think-hd{padding:7px 10px 0;font-size:11px;
+    color:#c2d388;}
+  [data-addon="pbp.eternal_sofia"] .es-think .think-en{display:block;font-size:10px;color:#8fa05f;}
+  [data-addon="pbp.eternal_sofia"] #esThinkOut{color:#b9c98a;background:#10160a;border-color:#2f3d1b;
+    max-height:220px;}
+  [data-addon="pbp.eternal_sofia"] .es-caret{display:inline-block;margin-left:6px;}
+  [data-addon="pbp.eternal_sofia"] .es-think .think-status{padding:2px 10px 8px;font-size:10px;color:#8fa05f;}
+  /* v2.4.1 跨模组联动数据来源徽章 */
+  [data-addon="pbp.eternal_sofia"] .es-integ{display:flex;flex-wrap:wrap;gap:6px;margin:6px 0;}
+  [data-addon="pbp.eternal_sofia"] .es-integ .chip{display:inline-flex;align-items:center;gap:4px;
+    font-size:10.5px;padding:2px 9px;border-radius:11px;border:1px solid #2f4771;background:#0f1b33;color:#8fa6c8;}
+  [data-addon="pbp.eternal_sofia"] .es-integ .chip.on{border-color:#1e5638;background:#10281c;color:#7be0a5;}
+  [data-addon="pbp.eternal_sofia"] .es-integ .chip.off{opacity:.55;}
+  [data-addon="pbp.eternal_sofia"] .tag.vis{background:#14304d;color:#7db4ff;}
+  [data-addon="pbp.eternal_sofia"] .tag.novis{background:#2a2233;color:#c3a8e0;}
+  [data-addon="pbp.eternal_sofia"] .es-integ-note{font-size:10px;color:#6f86ab;margin:2px 0 4px;line-height:1.5;}
+</style>
+  <div class="es-hd">
+    <img id="esLogo" alt="logo">
+    <div>
+      <div class="t">✦ Eternal-Sofia AI 离线推理引擎</div>
+      <div class="s"><span class="dot" id="esDot"></span><span id="esStateEn">Eternal-Sofia offline inference engine</span></div>
+    </div>
+  </div>
+
+  <div class="es-card">
+    <h4>⓿ 运行环境 <span class="es-en">Runtime environment（Python 三级探测 + GPU 开关）</span></h4>
+    <div id="esEnvBar" class="es-envbar">环境探测中… Detecting Python environment…</div>
+    <div class="es-en" id="esEnvBarEn" style="margin-top:2px;"></div>
+    <table class="mini" id="esEnvCands" style="margin-top:8px;"></table>
+    <div class="row" style="margin-top:8px;">
+      <label style="display:flex;align-items:center;gap:6px;font-size:12px;">
+        <input type="checkbox" id="esGpuChk" disabled>
+        <span>⚡ GPU 加速（NVIDIA，全层 offload）/ GPU acceleration</span>
+      </label>
+    </div>
+    <div class="state" id="esGpuState"></div>
+    <div class="hint">切换 GPU 开关后，请在「② 模型切换」中重新加载模型方可生效。
+      Switching the GPU toggle takes effect after reloading the model.</div>
+  </div>
+
+  <div class="es-card">
+    <h4>① 引擎状态 <span class="es-en">Engine status</span></h4>
+    <div class="kv" id="esStatus"><b>读取中…</b><span>Loading…</span></div>
+    <div class="row">
+      <button id="esRefresh">🔄 刷新状态</button>
+      <button id="esCheck">🧪 自检</button>
+      <button id="esMock">🧪 协议自检服务(mock)</button>
+      <button id="esStop">■ 停止服务</button>
+    </div>
+    <div class="state" id="esSysState"></div>
+  </div>
+
+  <div class="es-card">
+    <h4>② 模型切换 <span class="es-en">Models（识别多个 GGUF，下拉切换）</span></h4>
+    <label class="lbl" for="esModelSel">选择模型 Select model（切换时会自动卸载旧模型并释放端口）</label>
+    <select id="esModelSel" style="width:100%;"></select>
+    <div class="row">
+      <button class="primary" id="esLoadSel">▶ 加载 / 切换模型 Load / Switch</button>
+      <button id="esUnloadSel">■ 卸载模型 Unload</button>
+    </div>
+    <div class="state" id="esModelState"></div>
+    <div id="esModels" style="margin-top:8px;"></div>
+    <div class="hint">支持放入多个 GGUF（models/ 或模组父目录）。由模型 Plugin 注册的模型带定制参数；
+      未注册的 GGUF 会被自动识别并以通用参数加载（选项标注“自动识别”）。</div>
+  </div>
+
+  <div class="es-card">
+    <h4>③ 报告生成（规则判定 + AI 润色）<span class="es-en">Report</span></h4>
+    <div class="seg">
+      <label><input type="radio" name="esType" value="class" checked> 班级总览 Class</label>
+      <label><input type="radio" name="esType" value="student"> 单生详评 Student</label>
+    </div>
+    <label class="lbl">学生 Student（单生详评时）</label>
+    <select id="esStudent" style="width:100%;"></select>
+
+    <label class="lbl">输出风格 <span class="es-en">Output style（专业深度 ↔ 活泼灵动）</span></label>
+    <div class="row" style="gap:12px;">
+      <span style="font-size:11px;color:#8fa6c8;">专业严谨</span>
+      <input type="range" id="esStyleSlider" min="0" max="100" value="50" style="flex:1;min-width:120px;">
+      <span style="font-size:11px;color:#8fa6c8;">活泼灵动</span>
+      <span id="esStyleVal" style="font-size:11px;color:#7db4ff;min-width:32px;text-align:center;">50</span>
+    </div>
+    <div class="hint">风格滑条：0=专业深度型（严谨客观，教育学术语），100=活泼灵动型（亲切口语，像和同事聊天）。
+      <div class="es-en">Style slider: 0=Professional (rigorous, academic), 100=Friendly (conversational, approachable).</div>
+    </div>
+
+        <label class="lbl">等级判定阈值 <span class="es-en">Grade thresholds（确定性规则层）</span></label>
+    <div class="es-threshold-panel" style="border:1px solid #26395f;border-radius:8px;padding:10px 8px 8px 8px;background:#0f1b33;">
+      <!-- 双滑块三色分段组件 -->
+      <div id="esDualSlider" style="position:relative;height:28px;margin:6px 12px;">
+        <div style="position:absolute;top:10px;left:0;right:0;height:8px;border-radius:4px;background:#1a2744;"></div>
+        <div id="esRedSeg" style="position:absolute;top:10px;left:0;height:8px;border-radius:4px 0 0 4px;background:#e74c3c;opacity:.7;"></div>
+        <div id="esYellowSeg" style="position:absolute;top:10px;height:8px;background:#f39c12;opacity:.7;"></div>
+        <div id="esGreenSeg" style="position:absolute;top:10px;right:0;height:8px;border-radius:0 4px 4px 0;background:#27ae60;opacity:.7;"></div>
+        <div id="esBasicThumb" style="position:absolute;top:6px;left:40%;width:16px;height:16px;border-radius:50%;background:#f39c12;border:2px solid #fff;cursor:grab;transform:translateX(-50%);box-shadow:0 1px 4px rgba(0,0,0,.3);z-index:2;"></div>
+        <div id="esMasterThumb" style="position:absolute;top:6px;left:80%;width:16px;height:16px;border-radius:50%;background:#27ae60;border:2px solid #fff;cursor:grab;transform:translateX(-50%);box-shadow:0 1px 4px rgba(0,0,0,.3);z-index:2;"></div>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:11px;color:#8fa6c8;margin:0 4px;">
+        <span>基本 ≥ <span id="esBasicVal" style="color:#f39c12;font-weight:bold;">40%</span></span>
+        <span>熟练 ≥ <span id="esMasterVal" style="color:#27ae60;font-weight:bold;">80%</span></span>
+      </div>
+      <div style="display:flex;justify-content:space-between;font-size:10px;margin:4px 4px 0 4px;">
+        <span style="color:#e74c3c;">● 未掌握</span>
+        <span style="color:#f39c12;">● 基本掌握</span>
+        <span style="color:#27ae60;">● 熟练掌握</span>
+      </div>
+      <div class="hint" style="margin-top:6px;">
+        拖动滑块调整三档判定阈值：红色=未掌握，黄色=基本掌握，绿色=熟练掌握。修改后立即生效。
+        <div class="es-en">Drag the thumbs to adjust grade thresholds. Changes take effect immediately.</div>
+      </div>
+    </div>
+<label class="lbl">学科联动 <span class="es-en">Subject integration（小学桥接课标参考）</span></label>
+    <div class="es-subject-panel" style="border:1px solid #26395f;border-radius:8px;padding:8px;background:#0f1b33;">
+      <div class="row" style="margin:0 0 6px 0;">
+        <label style="display:flex;align-items:center;gap:5px;font-size:11px;">
+          <input type="checkbox" id="esAutoSubject">
+          <span>🔍 让模型自行考虑 <span class="es-en">Auto-detect subject</span></span>
+        </label>
+      </div>
+      <div id="esSubjectChips" style="display:flex;flex-wrap:wrap;gap:6px;">
+        <label style="display:flex;align-items:center;gap:4px;font-size:11px;opacity:.6;cursor:not-allowed;">
+          <input type="checkbox" class="es-subj-chk" value="chinese" disabled> 语文
+        </label>
+        <label style="display:flex;align-items:center;gap:4px;font-size:11px;opacity:.6;cursor:not-allowed;">
+          <input type="checkbox" class="es-subj-chk" value="math" disabled> 数学
+        </label>
+        <label style="display:flex;align-items:center;gap:4px;font-size:11px;opacity:.6;cursor:not-allowed;">
+          <input type="checkbox" class="es-subj-chk" value="english" disabled> 英语
+        </label>
+        <label style="display:flex;align-items:center;gap:4px;font-size:11px;opacity:.6;cursor:not-allowed;">
+          <input type="checkbox" class="es-subj-chk" value="science" disabled> 科学
+        </label>
+        <label style="display:flex;align-items:center;gap:4px;font-size:11px;opacity:.6;cursor:not-allowed;">
+          <input type="checkbox" class="es-subj-chk" value="art" disabled> 美术
+        </label>
+      </div>
+      <div class="hint" style="margin-top:6px;">
+        勾选学科后，Sofia 会参考该学科的 2022 课标摘要进行学情分析；
+        开启"自行考虑"后，Sofia 会根据追踪模块名称自动猜测学科。
+        <div class="es-en">Select a subject to let Sofia reference its 2022 curriculum standards.
+          Enable "Auto-detect" to let Sofia infer the subject from the tracking module name.</div>
+      </div>
+    </div>
+
+    <div class="row">
+      <button class="primary" id="esGen">▶ 生成报告</button>
+      <button id="esThinkBtn" class="think" aria-pressed="false"
+        title="当前模型不支持思考，需选择支持思考的模型 / This model does not support thinking">
+        💡 思考 Thinking <span class="es-en">（当前模型不支持 / N/A）</span>
+      </button>
+      <label style="display:flex;align-items:center;gap:5px;font-size:11px;">
+        <input type="checkbox" id="esUseLLM" checked> 使用模型润色（未加载模型时自动降级）
+      </label>
+    </div>
+    <div class="hint">💡 点击“思考”开启模型内部推理（可辅助判断问题是否出在 LLM 内部）；
+      不支持思考的模型该按钮置灰。思考过程仅在独立面板展示，不进入正式结论。
+      <div class="es-en">Click “Thinking” to enable the model’s internal reasoning (helps diagnose LLM issues).
+      Disabled for models without thinking. Reasoning is shown in a separate panel and never enters the final report.</div>
+    </div>
+    <div class="es-genhint" id="esGenHint">
+      ⏳ 报告生成中……生成在后台进行，切换标签页不会中断（建议留在本页等待结果）。
+      <div class="en">Generating… generation continues in the background; switching tabs will not interrupt it (you may stay on this page while waiting).</div>
+    </div>
+    <div class="es-integ" id="esIntegration" style="display:none;"></div>
+    <div class="es-integ-note" id="esIntegrationNote" style="display:none;"></div>
+    <div class="mini" id="esFacts"></div>
+    <div class="es-think" id="esThinkPanel">
+      <div class="es-think-hd">🧠 模型思考 Thinking
+        <span class="think-en">内部推理 · 仅供调试，非正式结论 / Internal reasoning — debug only, not the conclusion</span>
+      </div>
+      <div class="out" id="esThinkOut" style="margin:8px 10px 4px;">等待模型思考… Waiting for model reasoning…</div>
+      <div class="think-status" id="esThinkStatus"></div>
+    </div>
+    <label class="lbl">输出 Output <span id="esSource"></span></label>
+    <div class="out" id="esOut">先在主界面完成一轮 BKT 计算，再点击“生成报告”。</div>
+    <details class="es-raw" id="esRawBox">
+      <summary>🔍 查看模型原始输出（未校验 · AI 生成）/ View raw model output (unvalidated · AI-generated)</summary>
+      <div class="es-warn">
+        ⚠️ 内容辨识提示：以下为 AI 模型生成的<b>原始文本，未经系统后置校验</b>，可能包含越界评价、主观推测或与数据不符的表述，仅供教师参考，请勿直接作为学生评价依据。
+        <div class="en">AI-generated content notice: the following is raw model output shown WITHOUT post-validation; it may contain unsupported, subjective or off-topic statements. For reference only — do not use it directly as a student evaluation.</div>
+      </div>
+      <div class="out" id="esRaw" style="margin:8px 10px 10px;">尚无模型原始输出。点击“生成报告”并勾选“使用模型润色”后，可在此查看未经截断的完整模型文本。</div>
+    </details>
+    <div class="state" id="esGenState"></div>
+  </div>
+
+  <div class="es-card">
+    <h4>④ 文件导入（需 reader Plugin）<span class="es-en">Import</span></h4>
+    <input type="file" id="esFile" accept=".docx,.xlsx,.pptx">
+    <div class="row"><button id="esParse">📄 解析并预览</button>
+      <button id="esDownloadJson">⬇ 下载解析结果 JSON</button></div>
+    <div class="out" id="esImportOut" style="min-height:40px;"></div>
+    <div class="hint">支持 .docx / .xlsx / .pptx；解析结果可下载为 JSON，用于核对后手动导入配置表。</div>
+  </div>
+
+  <div class="es-card">
+    <h4>⑤ 办公导出（需 office Plugin）<span class="es-en">Export</span></h4>
+    <div class="row">
+      <label class="lbl" style="margin:0;">格式</label>
+      <select id="esFmt"><option value="docx">Word (.docx)</option>
+        <option value="xlsx">Excel (.xlsx)</option><option value="pptx">PPT (.pptx)</option></select>
+      <input type="text" id="esFname" placeholder="文件名（可选）" style="flex:1;min-width:120px;">
+      <label style="display:flex;align-items:center;gap:5px;font-size:11px;">
+        <input type="checkbox" id="esWithAI"> 含 AI 分析</label>
+      <button class="primary" id="esExport">⬇ 生成并下载</button>
+    </div>
+    <div class="state" id="esExportState"></div>
+  </div>
+
+  <div class="es-card">
+    <h4>⑥ 子面板 <span class="es-en">Plugin panels</span></h4>
+    <select id="esPlugin" style="width:100%;"></select>
+    <div id="esPluginBody" style="margin-top:8px;"></div>
+  </div>
+
+  <div class="es-card">
+    <h4>说明 <span class="es-en">Notes</span></h4>
+    <div class="hint">
+      📐 等级、薄弱项、预警名单由确定性规则层判定（P≥0.8 熟练 / 0.4≤P&lt;0.8 基本掌握 / P&lt;0.4 未掌握），AI 仅润色。<br>
+      ✅ 越界内容（课堂表现、态度、编造概率等）会被 output_guard 拦截并降级为模板直出。<br>
+      💡 纯本地运行，学生数据不上传；推理服务只监听 127.0.0.1:5010。
+    </div>
+  </div>
+</div>

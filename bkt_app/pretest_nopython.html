@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Polar Blue Panther BKT - Pre-test</title>
+<style>
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{
+    font-family:"Microsoft YaHei","Segoe UI",system-ui,sans-serif;
+    background:linear-gradient(160deg,#eef4fb 0%,#e3ecf8 55%,#dfe9f7 100%);
+    color:#1f2d3d;min-height:100vh;display:flex;
+    align-items:center;justify-content:center;padding:20px;
+  }
+  .card{
+    width:100%;max-width:600px;background:#fff;border-radius:16px;
+    box-shadow:0 18px 50px rgba(27,79,140,.20);overflow:hidden;
+    animation:pop .32s cubic-bezier(.34,1.4,.5,1) both;
+  }
+  @keyframes pop{from{opacity:0;transform:translateY(18px) scale(.97)}to{opacity:1;transform:none}}
+  .head{
+    background:linear-gradient(120deg,#1b4f8c,#2a7fd4 55%,#4aa3ef);
+    color:#fff;padding:16px 22px;
+  }
+  .brand{font-size:17px;font-weight:700;letter-spacing:.3px}
+  .sub{font-size:11px;opacity:.85;margin-top:2px}
+  .body{padding:20px 22px 8px}
+  .sum{
+    padding:14px 16px;border-radius:11px;font-size:13.5px;line-height:1.6;
+    background:#fdeeee;color:#a32020;border:1px solid #f3c2c2;
+  }
+  .sum .en{display:block;font-size:11.5px;opacity:.92;margin-top:5px}
+  .howto{
+    margin-top:14px;padding:13px 15px;border-radius:11px;
+    background:#f6f9fd;border:1px solid #e2ebf6;
+    font-size:12.5px;line-height:1.75;color:#37475a;
+  }
+  .howto b{color:#1b4f8c}
+  .howto .en{display:block;font-size:11px;color:#8899aa;margin-top:4px}
+  code{
+    background:#eaf1fa;padding:1px 6px;border-radius:5px;
+    font-family:Consolas,Monaco,monospace;font-size:12px;color:#1b4f8c;
+  }
+  .foot{
+    padding:14px 22px 18px;display:flex;align-items:center;
+    justify-content:space-between;gap:14px;
+    border-top:1px solid #eef2f7;background:#fbfcfe;
+  }
+  .note{font-size:11px;color:#8a9aab;line-height:1.5}
+  .note .en{display:block;opacity:.85;margin-top:2px}
+  button{
+    min-width:158px;border:none;border-radius:11px;cursor:pointer;
+    background:linear-gradient(120deg,#1b4f8c,#3d8ede);color:#fff;padding:10px 18px;
+    font-family:inherit;transition:all .22s ease;
+    box-shadow:0 6px 16px rgba(27,79,140,.30);
+  }
+  button .zh{display:block;font-size:14px;font-weight:700;line-height:1.3}
+  button .en{display:block;font-size:10px;opacity:.9;margin-top:2px}
+  button:hover{filter:brightness(1.06);transform:translateY(-1px)}
+  button:disabled{cursor:default;transform:none;filter:none}
+  .closing{display:none;padding:18px 22px 24px;text-align:center}
+  .closing .zh{font-size:13.5px;color:#1b4f8c;font-weight:700;line-height:1.6}
+  .closing .en{font-size:11px;color:#8899aa;margin-top:5px}
+</style>
+</head>
+<body>
+<div class="card">
+  <div class="head">
+    <div class="brand">Polar Blue Panther</div>
+    <div class="sub">BKT Console - Pre-launch System Check</div>
+  </div>
+
+  <div class="body" id="bodyMain">
+    <div class="sum">
+      ⛔️错误！本程序依赖 Python 3.12.x 运行，若使用本程序，请先安装 Python 3.12！⛔️
+      <span class="en">Error! This program depends on Python 3.12.x. Please install Python 3.12 before using this program!</span>
+    </div>
+
+    <div class="howto">
+      <b>安装提示 / How to install：</b><br>
+      1. 前往 <code>python.org/downloads</code> 下载 <b>Python 3.12.x</b>（64 位）<br>
+      <span class="en">Download Python 3.12.x (64-bit) from python.org/downloads</span>
+      2. 安装时<b>务必勾选 “Add Python to PATH”</b><br>
+      <span class="en">Make sure to check "Add Python to PATH" during installation</span>
+      3. 安装完成后重新双击 <code>run.bat</code><br>
+      <span class="en">Then double-click run.bat again</span>
+    </div>
+  </div>
+
+  <div class="closing" id="closing">
+    <div class="zh">安装 Python 3.12 后重新运行本程序。<br>您可以关闭此窗口。</div>
+    <div class="en">Please install Python 3.12 and run this program again.<br>You may close this window.</div>
+  </div>
+
+  <div class="foot" id="foot">
+    <div class="note">
+      倒计时结束后请手动关闭本窗口。
+      <span class="en">Please close this window manually when the countdown ends.</span>
+    </div>
+    <button id="okBtn" onclick="finish()">
+      <span class="zh">确定（5）</span>
+      <span class="en">OK (5)</span>
+    </button>
+  </div>
+</div>
+
+<noscript>
+  <div style="padding:16px;color:#a32020;font-size:14px;text-align:center">
+    ⛔️错误！本程序依赖 HTML5 网页运行，若使用本程序，请先升级您的浏览器！⛔️<br>
+    <span style="font-size:12px">Error! This program requires HTML5. Please upgrade your browser before using this program!</span>
+  </div>
+</noscript>
+
+<script>
+(function () {
+  var left = 5;
+  var btn = document.getElementById("okBtn");
+  var timer = null;
+  var done = false;
+
+  window.finish = function () {
+    if (done) return;
+    done = true;
+    if (timer) clearInterval(timer);
+    try { btn.disabled = true; } catch (e) {}
+    try {
+      document.getElementById("bodyMain").style.display = "none";
+      document.getElementById("foot").style.display = "none";
+      document.getElementById("closing").style.display = "block";
+    } catch (e) {}
+    setTimeout(function () {
+      try { window.close(); } catch (e) {}
+    }, 300);
+  };
+
+  timer = setInterval(function () {
+    left--;
+    if (left <= 0) {
+      clearInterval(timer);
+      try { window.finish(); } catch (e) {}
+      return;
+    }
+    try {
+      btn.querySelector(".zh").textContent = "确定（" + left + "）";
+      btn.querySelector(".en").textContent = "OK (" + left + ")";
+    } catch (e) {}
+  }, 1000);
+})();
+</script>
+</body>
+</html>

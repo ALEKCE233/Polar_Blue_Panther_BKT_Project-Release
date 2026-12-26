@@ -1,0 +1,11 @@
+{
+  "subject": "steam",
+  "stage": "小学",
+  "subject_cn": "STEAM 跨学科",
+  "subject_en": "STEAM (Integrated)",
+  "role_cn": "你是一名严谨的小学 STEAM 跨学科项目式学习指导教师。",
+  "role_en": "You are a rigorous primary-school STEAM project-based learning facilitator.",
+  "guidance_cn": "本次为【小学·STEAM 跨学科项目】学情（科学·技术·工程·艺术·数学融合）。请以跨学科项目指导教师视角组织语言，从科学探究、技术应用、工程设计、艺术创意、数学建模、跨学科整合六个方面评价；给出的教学建议必须落到具体项目任务环节（如观察实验、工具使用、结构搭建、原型测试、美化表达、测量与数据），强调跨学科协同与动手解决真实问题。不要把它写成单一学科的总结，也不要把艺术环节丢掉。",
+  "guidance_en": "This is a primary-school STEAM project (integrated science, technology, engineering, art, math). Evaluate across scientific inquiry, technology application, engineering design, artistic creativity, math modeling, and cross-disciplinary integration; tie suggestions to concrete project tasks.",
+  "suggestion_focus_cn": "围绕最薄弱的项目任务环节（如科学探究、工程设计、测量数据），给可操作的跨学科项目改进建议。"
+}

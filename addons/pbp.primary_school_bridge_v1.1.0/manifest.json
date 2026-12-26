@@ -1,0 +1,38 @@
+{
+  "schema_version": "2.4.0",
+  "addon_type": "module_addon",
+  "addon_id": "pbp.primary_school_bridge",
+  "addon_name": "小学课标 BKT 桥接外挂模组",
+  "addon_version": "1.1.0",
+  "publisher": "PBP-OFFICIAL",
+  "official": true,
+  "signature": "PBP-OFFICIAL-PRIMARY-SCHOOL-BRIDGE",
+  "compat_app": ">=2.4.0,<3.0.0",
+  "entry_point": "bridge_engine.runner:PrimarySchoolBridge",
+  "registry_namespace": "pbp.addons.primary_school_bridge",
+  "dependencies": [],
+  "linkages": [
+    {"addon_id": "pbp.grey_box_addon", "capability": "只读灰箱状态/蒙特卡洛置信度（get_state/get_monte_carlo）；灰箱缺失时 available=False，软联动可切断"}
+  ],
+  "supported_plugins": {
+    "pbp.primary_school.chinese": ">=1.0.0,<2.0.0",
+    "pbp.primary_school.math": ">=1.0.0,<2.0.0",
+    "pbp.primary_school.english": ">=1.0.0,<2.0.0",
+    "pbp.primary_school.science": ">=1.0.0,<2.0.0",
+    "pbp.primary_school.art": ">=1.0.0,<2.0.0",
+    "pbp.primary_school.steam": ">=1.0.0,<2.0.0",
+    "pbp.primary_school.stem": ">=1.0.0,<2.0.0"
+  },
+  "can_disable": true,
+  "permissions": [
+    "read_bkt_payload",
+    "call_bkt_core",
+    "modify_output"
+  ],
+  "ui": {
+    "panel": "ui/panel.html",
+    "scripts": ["ui/panel.js"],
+    "kind": "panel",
+    "name": "小学课标 · 学科配置 Subject Console"
+  }
+}

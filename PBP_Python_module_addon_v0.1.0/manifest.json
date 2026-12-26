@@ -1,0 +1,26 @@
+{
+  "schema_version": "2.4.0",
+  "addon_type": "module_addon",
+  "addon_id": "pbp.python_runtime",
+  "addon_name": "PBP 便携 Python 运行环境（底层保障模组）",
+  "addon_version": "0.1.0",
+  "publisher": "PBP-OFFICIAL",
+  "official": true,
+  "signature": "PBP-OFFICIAL-PYTHON-RUNTIME",
+  "compat_app": ">=2.4.0,<2.5.0",
+  "entry_point": "python_runtime.runner:PythonRuntime",
+  "registry_namespace": "pbp.addons.python_runtime",
+  "dependencies": [],
+  "supported_plugins": {},
+  "can_disable": false,
+  "permissions": ["python_subprocess", "file_read", "hold_process"],
+  "base_module": true,
+  "no_hotswap": true,
+  "python": {
+    "version": "3.12.0",
+    "arch": "win_amd64",
+    "embed_dir": "python-3.12.0-embed-amd64"
+  },
+  "wheels_dir": "offline_pkgs",
+  "deps": ["flask", "numpy", "pandas", "scipy", "scikit-learn", "pyBKT", "werkzeug", "requests"]
+}

@@ -1,0 +1,22 @@
+{
+  "schema_version": "2.4.0",
+  "plugin_type": "assembly_plugin",
+  "plugin_id": "pbp.llm.wheel_switcher",
+  "plugin_name": "Wheel 自动交换器（LLM / 视觉依赖切换）",
+  "plugin_name_en": "Wheel Auto Switcher (LLM / Vision dependencies)",
+  "plugin_version": "0.1.0",
+  "publisher": "PBP-OFFICIAL",
+  "official": true,
+  "signature": "PBP-OFFICIAL-LLM-WHEEL-SWITCHER",
+  "host_addon": "pbp.eternal_sofia",
+  "entry_point": "wheel_switcher.runner:WheelSwitcher",
+  "registry_namespace": "pbp.plugins.llm.wheel_switcher",
+  "ui": {
+    "panel": "ui/panel.html",
+    "scripts": [
+      "ui/panel.js"
+    ],
+    "kind": "panel",
+    "name": "🧰 Wheel 自动交换器 / Wheel Switcher"
+  }
+}

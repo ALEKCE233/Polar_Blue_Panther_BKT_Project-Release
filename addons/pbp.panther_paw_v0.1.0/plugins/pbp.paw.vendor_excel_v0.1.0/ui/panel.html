@@ -1,0 +1,36 @@
+<div class="ven" data-plugin-root>
+<style>
+  [data-plugin-root]{box-sizing:border-box;font-size:12px;color:#2c3e50;}
+  [data-plugin-root] *{box-sizing:border-box;}
+  [data-plugin-root] .b{background:#fbfdff;border:1px solid #d6e0ec;border-radius:8px;padding:9px;margin-top:8px;}
+  [data-plugin-root] .b h5{margin:0 0 6px;color:#1f4d7a;font-size:12px;}
+  [data-plugin-root] button{min-height:32px;padding:0 10px;margin:4px 6px 0 0;border-radius:8px;cursor:pointer;
+    border:1px solid #b9c9da;background:#eef3f9;color:#23456b;}
+  [data-plugin-root] button.primary{background:#2f7fc1;border-color:#2f7fc1;color:#fff;}
+  [data-plugin-root] button:disabled{opacity:.45;cursor:not-allowed;}
+  [data-plugin-root] input[type=text],[data-plugin-root] input[type=number],[data-plugin-root] input[type=file],
+  [data-plugin-root] select{
+    background:#fff;border:1px solid #c3d0de;color:#2c3e50;border-radius:6px;padding:5px 7px;font-size:12px;max-width:100%;}
+  [data-plugin-root] .hint{font-size:10px;color:#8a97ab;margin-top:6px;}
+  [data-plugin-root] .out{background:#f4f7fb;border:1px solid #d6e0ec;border-radius:8px;padding:8px;font-size:11px;
+    white-space:pre-wrap;word-break:break-word;max-height:300px;overflow:auto;margin-top:8px;color:#33485c;}
+  [data-plugin-root] table{border-collapse:collapse;width:100%;font-size:11px;margin-top:6px;}
+  [data-plugin-root] th,[data-plugin-root] td{border:1px solid #d6e0ec;padding:2px 5px;text-align:center;}
+  [data-plugin-root] .bad{color:#c0392b;} [data-plugin-root] .ok{color:#1f6d43;} [data-plugin-root] .warn{color:#b8860b;}
+</style>
+  <div class="b">
+    <h5>📊 学校阅卷系统 Excel 适配</h5>
+    <input type="file" id="venFile" accept=".xlsx,.xls,.csv">
+    <div class="hint">自动识别极课/七天/智学；也可手动指定列。</div>
+    <div style="margin-top:6px;">
+      学号列 <input type="text" id="venSid" placeholder="如 准考证号/学号" style="width:120px;">
+      题目列 <input type="text" id="venItems" placeholder="逗号分隔列名" style="width:200px;">
+    </div>
+    <div style="margin-top:6px;">
+      换算 <select id="venMode"><option value="objective">客观题(满分=1)</option><option value="subjective">主观题(得分率阈值)</option></select>
+      阈值% <input type="number" id="venTh" value="60" min="0" max="100" style="width:70px;">
+    </div>
+    <div><button class="primary" id="venRun">解析并汇入</button><span class="hint" id="venInfo"></span></div>
+    <div class="out" id="venOut">尚未解析。</div>
+  </div>
+</div>

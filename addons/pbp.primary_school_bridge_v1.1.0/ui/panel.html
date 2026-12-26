@@ -1,0 +1,115 @@
+﻿<!--
+  panel.html —— 小学课标 BKT 桥接外挂模组「统一学科面板」（v1.1.0 修订）
+  作用：用勾选卡片管理各学科插件。
+  - 只有“真实安装并被主程序识别”的学科插件才会出现对应卡片（不靠关键词猜测）；
+  - 勾选卡片 = 开启该学科知识追踪并置为活动学科（AI 报告读取其提示词）；
+  - 点卡片空白处 = 展开/收起该学科插件自带面板（知识组块/预警/素养雷达）。
+  本片段只负责外壳与勾选卡片；具体学科内容由各插件 ui/panel.js 渲染。
+-->
+<style>
+  /* 仅在小学桥接统一面板内生效（.ps-host 作用域，不污染主程序） */
+  .ps-host{margin:0}
+  .ps-subject-body{margin-top:10px}
+  .ps-subject .ps-section{margin-top:10px;border-top:1px dashed #cdd8ea;padding-top:8px}
+  .ps-section-title{font-size:13px;font-weight:700;color:#2d4a73;margin-bottom:6px;line-height:1.5}
+  .ps-en{font-size:11px;color:#8a97ab;font-weight:400;margin-left:4px}
+  .ps-block{background:#f5f8fd;border:1px solid #e2e9f4;border-radius:8px;padding:7px 9px;margin-bottom:7px}
+  .ps-block-name{font-size:12.5px;font-weight:700;color:#27406b;margin-bottom:5px;line-height:1.5}
+  .ps-chips{display:flex;flex-wrap:wrap;gap:5px}
+  .ps-chip{font-size:11.5px;line-height:1.5;background:#eaf1fb;color:#33568c;border:1px solid #d3e0f3;border-radius:10px;padding:2px 9px}
+  .ps-alert{border-left:3px solid #d9922b;background:#fff8ec;border-radius:0 6px 6px 0;padding:6px 9px;margin-bottom:7px}
+  .ps-alert-rule{font-size:11.5px;color:#7a5a18;line-height:1.6}
+  .ps-alert-msg{font-size:12px;color:#5c440f;font-weight:600;margin-top:4px;line-height:1.6}
+  .ps-state{margin-top:8px;font-size:12px;line-height:1.5;min-height:0}
+  .ps-hint{margin-top:10px;font-size:11.5px;color:#8a97ab;line-height:1.7}
+  /* v1.1.0 核心素养维度条形 */
+  .ps-lit-row{display:grid;grid-template-columns:1fr 120px 46px 64px;gap:8px;align-items:center;margin-bottom:6px}
+  .ps-lit-name{font-size:12px;color:#27406b;font-weight:600;line-height:1.4}
+  .ps-lit-bar{height:9px;background:#e9eef6;border-radius:6px;overflow:hidden}
+  .ps-lit-fill{height:100%;border-radius:6px;transition:width .4s ease}
+  .ps-lit-val{font-size:12px;font-weight:700;text-align:right}
+  .ps-lit-grade{font-size:11px;color:#8a97ab;text-align:right}
+  .ps-lit-overall{margin-top:8px;font-size:12.5px;color:#2d4a73;border-top:1px dashed #cdd8ea;padding-top:7px}
+  .ps-greybox{font-size:11.5px;color:#445;line-height:1.7}
+  /* v1.1.0 五档学情分布 */
+  .ps-dist-row{display:grid;grid-template-columns:102px 1fr 78px;gap:8px;align-items:center;margin-bottom:5px}
+  .ps-dist-name{font-size:11.5px;font-weight:600;line-height:1.4}
+  .ps-dist-bar{height:9px;background:#eef2f8;border-radius:6px;overflow:hidden}
+  .ps-dist-fill{height:100%;border-radius:6px;transition:width .4s ease;min-width:2px}
+  .ps-dist-val{font-size:11px;color:#27406b;font-weight:700;text-align:right}
+  /* v1.1.0 素养雷达 */
+  .ps-radar{display:block;margin:0 auto;max-width:300px}
+  .ps-subject .ps-lit-name{font-size:11.5px}
+  .ps-subject .ps-lit-bar{height:7px}
+  .ps-subject .ps-lit-row{grid-template-columns:1fr 96px 42px 60px;gap:6px}
+  /* v1.1.0 修订：学科勾选卡片 */
+  .ps-cards-title{font-size:12.5px;font-weight:700;color:#2d4a73;margin-top:10px;line-height:1.5}
+  .ps-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(158px,1fr));gap:8px;margin-top:6px}
+  .ps-card{display:flex;align-items:center;gap:8px;border:1px solid #d3e0f3;background:#f5f8fd;border-radius:9px;padding:8px 10px;cursor:pointer;transition:border-color .15s,box-shadow .15s,background .15s}
+  .ps-card:hover{border-color:#9db8e0}
+  .ps-card.active{border-color:#2f6fb0;background:#eaf1fb;box-shadow:inset 0 0 0 1px #2f6fb0}
+  .ps-card.cross{background:#f6f3fb;border-color:#ddd2f0}
+  .ps-card.cross.active{border-color:#6a4fb0;background:#efe9fb;box-shadow:inset 0 0 0 1px #6a4fb0}
+  .ps-card input[type=checkbox]{width:16px;height:16px;flex:0 0 auto;cursor:pointer;margin:0}
+  .ps-card-ico{font-size:16px;flex:0 0 auto}
+  .ps-card-txt{min-width:0}
+  .ps-card-name{font-size:12.5px;font-weight:700;color:#27406b;line-height:1.3;white-space:nowrap}
+  .ps-card-en{font-size:10.5px;color:#8a97ab;font-weight:400;white-space:nowrap}
+  .ps-card-badge{font-size:10px;color:#197a45;margin-left:auto;white-space:nowrap;flex:0 0 auto}
+  .ps-cards-empty{font-size:12px;color:#8a97ab;margin-top:6px}
+  /* v1.1.0 修订：展开查看的卡片=强蓝框（随点击刷新）；AI 活动学科=柔和底+AI 角标 */
+  .ps-card.viewing{border-color:#2f6fb0;background:#eaf1fb;box-shadow:0 0 0 2px rgba(47,111,176,.35),0 2px 8px rgba(47,111,176,.18)}
+  .ps-card.cross.viewing{border-color:#6a4fb0;background:#efe9fb;box-shadow:0 0 0 2px rgba(106,79,176,.35),0 2px 8px rgba(106,79,176,.18)}
+  .ps-card.active:not(.viewing){border-color:#9db8e0;background:#f1f6fd}
+  .ps-card.cross.active:not(.viewing){border-color:#c3b3e8;background:#f5f1fc}
+  .ps-card-badge{display:inline-flex;align-items:center;gap:4px}
+  .ps-card-ai{font-size:10px;font-weight:700;color:#fff;background:#2f6fb0;border-radius:8px;padding:1px 6px;white-space:nowrap;line-height:1.5}
+  .ps-card.cross .ps-card-ai{background:#6a4fb0}
+  /* v1.1.0 修订：五档学情分布——按档位展开学生名单 */
+  .ps-dist-tier{margin-bottom:6px}
+  .ps-dist-row.ps-dist-toggle{cursor:pointer;border-radius:6px;padding:1px 4px;transition:background .15s}
+  .ps-dist-row.ps-dist-toggle:hover{background:#eef4fc}
+  .ps-dist-arrow{display:inline-block;width:12px;color:#8a97ab;transition:transform .15s;font-size:10px}
+  .ps-dist-tier.open .ps-dist-arrow{transform:rotate(90deg)}
+  .ps-dist-roster{display:none;margin:2px 0 6px 4px;padding:6px 8px;background:#f7f9fd;border:1px solid #e2e9f4;border-radius:6px}
+  .ps-dist-tier.open .ps-dist-roster{display:block}
+  .ps-dist-stu{display:flex;align-items:baseline;gap:8px;flex-wrap:wrap;font-size:11.5px;line-height:1.5;padding:2px 0;border-bottom:1px dashed #e7edf6}
+  .ps-dist-stu:last-child{border-bottom:none}
+  .ps-dist-stu-id{font-weight:700;color:#27406b;min-width:34px}
+  .ps-dist-stu-avg{font-weight:700;color:#2f6fb0;min-width:56px}
+  .ps-dist-stu-skills{flex:1 1 100%;font-size:10.5px;color:#77869b;line-height:1.6}
+  .ps-dist-sk{display:inline-block;margin-right:10px;white-space:nowrap}
+  .ps-dist-empty{font-size:11.5px;color:#a3adbb;padding:2px 0}
+</style>
+<div class="addon-panel ps-host">
+  <div class="addon-panel-hd">
+    <h3>🏫 小学课标学科配置</h3>
+    <div class="addon-en">Primary School Subject Console · BKT Bridge</div>
+  </div>
+  <div class="ps-cards-title">启用学科 / Enable subjects
+    <span class="ps-en">勾选启用后，在下方下拉菜单选择 AI 活动学科 · check to enable, then pick active subject from dropdown</span>
+  </div>
+  <div id="psSubjectCards" class="ps-cards">
+    <span class="ps-cards-empty">加载中…</span>
+  </div>
+
+
+  <div class="ps-cards-title" style="margin-top:14px;">查看学科详情 / View subject details
+    <span class="ps-en">选择要查看知识组块、素养雷达的学科 · pick a subject to view its details</span>
+  </div>
+  <select id="psViewSubjectSel" style="width:100%;padding:6px 8px;border:1px solid #d3e0f3;border-radius:6px;font-size:13px;color:#27406b;background:#f5f8fd;">
+    <option value="">— 不查看 —</option>
+  </select>
+
+  <div id="psSubjectBody" class="ps-subject-body">
+    <div class="ps-hint">勾选学科卡片 = 启用该学科的数据统计；第一个下拉菜单选 AI 活动学科；第二个下拉菜单选要查看详情的学科。<br>
+      <span class="ps-en">Check cards to enable tracking; use first dropdown for AI active subject; use second dropdown to view a subject panel.</span>
+    </div>
+  </div>
+  <div class="ps-hint">
+    ☑ 勾选卡片：启用该学科知识追踪（数据统计、知识组块、预警规则）。<br>
+    📋 下拉菜单：选择要查看详情的学科（所有已安装学科都可查看）。<br>
+    💡 AI 学情报告的学科选择请在「Eternal-Sofia」面板中操作（就近原则，AI 听 Sofia 的）。<br>
+    <span class="ps-en">Check cards to enable tracking; dropdown to view subject details. Pick AI subject in Eternal-Sofia panel.</span>
+  </div>
+</div>

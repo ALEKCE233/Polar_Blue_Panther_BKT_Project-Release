@@ -1,0 +1,29 @@
+{
+  "schema_version": "2.4.0",
+  "addon_type": "module_addon",
+  "addon_id": "pbp.chart3d",
+  "addon_name": "三维图表渲染与导出外挂模组",
+  "addon_version": "0.1.10",
+  "publisher": "PBP-OFFICIAL",
+  "official": true,
+  "signature": "PBP-OFFICIAL-CHART3D",
+  "compat_app": ">=2.4.0,<3.0.0",
+  "entry_point": "chart3d_engine.addon_entry:Chart3DAddon",
+  "registry_namespace": "pbp.addons.chart3d",
+  "dependencies": [],
+  "supported_plugins": {},
+  "can_disable": true,
+  "permissions": ["read_bkt_result", "render_canvas", "export_file"],
+  "ui": {
+    "panel": "ui/panel.html",
+    "scripts": [
+      "ui/c3d_math.js",
+      "ui/c3d_canvas.js",
+      "ui/c3d_svg.js",
+      "ui/c3d_html.js",
+      "ui/panel.js"
+    ],
+    "kind": "panel",
+    "name": "三维图表台 3D Chart Studio"
+  }
+}

@@ -1,0 +1,93 @@
+# Polar Blue Panther BKT — Multi-License Notice
+
+> Project: Polar Blue Panther BKT (PBP-BKT)  
+> Repository: `ALEKCE233/Polar_Blue_Panther_BKT_Project-Release`  
+> Release: v2.4.4-E (public release)  
+> Creator / Copyright holder: ALEKCE233 / Polar Blue Panther  
+> Copyright (c) 2024-2026 Polar Blue Panther. All Rights Reserved.
+
+This repository is **multi-licensed**. Each component is governed by its own license; users must comply with the license that applies to the component they use. In case of any conflict, the component-specific license file in `bkt_app/` prevails.
+
+## 1. BKT Inference Core — PBP Proprietary License (since v2.4.3)
+
+- Scope: `bkt_app/panther-bkt-core/` (`bkt_core.py`, `bkt_core_server.py`, `registry.py`, etc.).
+- License: **Polar Blue Panther Inference Core Proprietary License** — see `bkt_app/LICENSE-CORE.md` (also `bkt_app/panther-bkt-core/LICENSE-CORE.md`). The core is closed-source; no open-source license (AGPL/GPL/MIT) is granted for v2.4.3 and later.
+- Historical scope: BKT core versions **v2.2.0–v2.4.2** were dual-licensed under **GNU AGPLv3 + Commercial License**. The full text of the GNU Affero General Public License v3.0 is included at `LICENSES/AGPL-3.0.txt` for that historical scope only. The v2.4.4-E release package contains no AGPLv3-licensed core code.
+
+## 2. Main Client — PBP Proprietary Client License
+
+- Scope: `bkt_app/app.py`, `bkt_app/static/`, supporting Python modules, launcher, packaged executables.
+- License: **Polar Blue Panther Proprietary Client License** — see `bkt_app/LICENSE-CLIENT.md`.
+- Non-commercial educational, academic-research and demonstration use is permitted with attribution; commercial use, reverse engineering and redistribution are prohibited without written authorization.
+
+## 3. Static Assets, Branding and Documentation — CC BY-NC-SA 4.0
+
+- Scope: logos, icons, avatars, visual themes, SVG templates, documentation (README, manuals, architecture documents, checksum checklists), bilingual UI text and legal documents.
+- License: **Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International (CC BY-NC-SA 4.0)** — see `bkt_app/LICENSE-ASSET.md`; legal code: https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+## 4. Addons and Plug-in Libraries — MIT License
+
+- Scope: `addons/` (official and third-party module-addons, including the Eternal-Sofia, Grey-Box, Chart3D, Merit-Funnel, Panther-Paw and Primary-School-Bridge addons) and the bundled `PBP_Python_module_addon_v0.1.0/` portable Python runtime addon; plug-in libraries.
+- License: **MIT License** — see `bkt_app/LICENSE-MODULE.md`.
+- Note: addons are MIT-licensed, but calling the BKT core service through an addon remains subject to the core's PBP Proprietary License.
+
+## 5. End-User Terms
+
+The end-user terms are provided in `bkt_app/EULA.md` (bilingual: English first, Chinese original second).
+
+## 6. Release Package Notice
+
+- The public release package **does not include any AI model weight files** (`.gguf`). Local LLM capabilities of addons such as Eternal-Sofia require users to obtain and place model weights themselves (see `addons/pbp.eternal_sofia_v0.2.0/models/README_MODELS.md`).
+- Two CUDA 12 offline-runtime files exceeding GitHub's 100 MB per-file limit (`llama_cpp_python-0.3.35-py3-none-win_amd64.whl` and `cublasLt64_12.dll`) are distributed as a GitHub Release asset archive (`pbp.eternal_sofia_v0.2.0_offline_pkgs_cuda12.zip`) instead of repository contents.
+
+## 7. Language Precedence
+
+All bilingual documents in this repository present the English translation first and the original Chinese text afterwards. In case of any discrepancy, the original Chinese text prevails, except where a component-specific license states otherwise.
+
+---
+
+# Polar Blue Panther BKT — 多许可声明
+
+> 项目：Polar Blue Panther BKT（PBP-BKT）  
+> 仓库：`ALEKCE233/Polar_Blue_Panther_BKT_Project-Release`  
+> 发布版本：v2.4.4-E（公开发布版）  
+> 作者 / 版权人：ALEKCE233 / Polar Blue Panther  
+> Copyright (c) 2024-2026 Polar Blue Panther. All Rights Reserved.
+
+本仓库采用**多协议许可**。各组成部分适用各自的许可协议，使用者须遵守其所使用组件对应的许可条款；如有冲突，以 `bkt_app/` 下对应组件的许可文件为准。
+
+## 1. BKT 推理内核——PBP 私有许可（自 v2.4.3 起）
+
+- 适用范围：`bkt_app/panther-bkt-core/`（`bkt_core.py`、`bkt_core_server.py`、`registry.py` 等）。
+- 许可协议：**Polar Blue Panther Inference Core Proprietary License（PBP 推理内核私有许可）**，详见 `bkt_app/LICENSE-CORE.md`（另见 `bkt_app/panther-bkt-core/LICENSE-CORE.md`）。内核为闭源分发；v2.4.3 及以后版本不再提供任何开源授权（AGPL/GPL/MIT）。
+- 历史范围说明：BKT 内核 **v2.2.0–v2.4.2** 曾采用 **GNU AGPLv3 + 商业授权双许可**。GNU Affero General Public License v3.0 全文见 `LICENSES/AGPL-3.0.txt`，仅适用于该历史范围；v2.4.4-E 发布包不包含 AGPLv3 许可的内核代码。
+
+## 2. 主客户端——PBP 主客户端私有许可
+
+- 适用范围：`bkt_app/app.py`、`bkt_app/static/`、配套 Python 模块、启动器与打包后的可执行文件。
+- 许可协议：**Polar Blue Panther Proprietary Client License（PBP 主客户端私有许可）**，详见 `bkt_app/LICENSE-CLIENT.md`。
+- 允许非商业教育教学、学术研究与课题演示并须保留署名；未经书面授权禁止商业使用、逆向工程与二次分发。
+
+## 3. 静态资源、品牌素材与文档——CC BY-NC-SA 4.0
+
+- 适用范围：LOGO、图标、头像、视觉主题、SVG 模板、各类文档（README、使用手册、架构文档、校验清单）、双语界面文案及许可法律文书。
+- 许可协议：**Creative Commons Attribution-NonCommercial-ShareAlike 4.0 International（CC BY-NC-SA 4.0）**，详见 `bkt_app/LICENSE-ASSET.md`；法律文本：https://creativecommons.org/licenses/by-nc-sa/4.0/legalcode
+
+## 4. 外挂模组与插件库——MIT 许可
+
+- 适用范围：`addons/`（全部官方及第三方 module-addon，包括 Eternal-Sofia、Grey-Box、Chart3D、Merit-Funnel、Panther-Paw、Primary-School-Bridge 等）与随附的 `PBP_Python_module_addon_v0.1.0/` 便携 Python 运行环境模组，以及 plug-in 插件库。
+- 许可协议：**MIT License**，详见 `bkt_app/LICENSE-MODULE.md`。
+- 说明：模组代码本身为 MIT 许可，但模组调用 BKT 内核服务的行为仍受内核 PBP 私有许可约束。
+
+## 5. 最终用户协议
+
+最终用户条款见 `bkt_app/EULA.md`（双语：英文在前、中文原文在后）。
+
+## 6. 发布包声明
+
+- 本公开发布包**不包含任何 AI 大模型权重文件（`.gguf`）**。Eternal-Sofia 等模组的本地大模型能力需用户自行获取并放置权重文件（见 `addons/pbp.eternal_sofia_v0.2.0/models/README_MODELS.md`）。
+- 两个超过 GitHub 单文件 100 MB 限制的 CUDA 12 离线运行时文件（`llama_cpp_python-0.3.35-py3-none-win_amd64.whl` 与 `cublasLt64_12.dll`）以 GitHub Release 附件压缩包（`pbp.eternal_sofia_v0.2.0_offline_pkgs_cuda12.zip`）形式另行提供，不放入仓库正文。
+
+## 7. 语言效力
+
+本仓库所有双语文档均为英文译文在前、中文原文在后。如有歧义，以中文原文为准（组件许可另有明确规定的除外）。

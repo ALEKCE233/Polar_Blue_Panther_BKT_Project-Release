@@ -1,0 +1,104 @@
+﻿# =====================================================================
+# Eternal-Sofia 离线依赖清单（目标：cp312 / win_amd64）
+# PBP_Eternal-Sofia_AI_Addon v0.2.0（GPU 变体引擎 + Wheel 自动交换器 + 三级 Python 探测）
+# 注：运行时依赖以 wheel_switcher 插件的 wheel_matrix.py 为权威来源；本文件为人类可读依赖清单。
+# =====================================================================
+#
+# 铁律：
+#   1) 便携环境（PBP_Python_module_addon 的 embeddable Python 3.12）只认
+#      Python 3.12 + Windows x64 的【预编译】wheel；
+#      文件名形如 <name>-<ver>-cp312-cp312-win_amd64.whl；
+#      纯 Python 包为 py3-none-any.whl。
+#   2) 严禁 cp311 / cp313 wheel 放入便携环境，严禁源码 tar.gz / sdist，
+#      严禁本机编译（C 库 / ABI 差异会导致不同机器结果不一致）。
+#   3) 本机 Python 3.11/3.12/Anaconda 若已自行 pip 装过同名库，三级探测
+#      会优先复用本机环境；此时版本号不必与本文件完全一致（见文末说明）。
+#
+# =====================================================================
+# 【已修复】llama_cpp_python 的 CPU 指令集与 GPU 变体（v0.1.0 修订版定论）
+# =====================================================================
+# 推理 llama wheel 不放本目录根，而放在 offline_pkgs/llama_variants/：
+#   llama_variants/cpu/     官方纯 CPU wheel（LLAMAFILE 运行时，约 6.8 MB）
+#   llama_variants/cuda12/  官方 cu124 wheel（约 460 MB）
+#   llama_variants/cuda12/redist/  cublas64_12.dll / cublasLt64_12.dll /
+#                                  cudart64_12.dll（CUDA12 运行库）
+#
+# 三条实测事实：
+#   1) 本目录根那份 12.1MB llama wheel 是【纯 CPU 版】，不是 CUDA 版，
+#      仅作便携环境 CPU 兜底基线；
+#   2) 官方 cu124 wheel 不自带 cuBLAS/cudart，必须配 redist 三个 DLL，
+#      否则报 “Could not find module llama.dll”；
+#   3) 官方 cu124 wheel 的 CPU 后端编进了 AVX-512 内核，在仅支持 AVX2 的
+#      CPU（12/13/14 代消费级、多数笔记本）上全层 offload 会 0xc000001d
+#      非法指令崩溃。
+#
+# 解决（hybrid）：组装 CUDA 变体时，用 CPU 变体的 ggml-cpu.dll（LLAMAFILE
+#   运行时调度，AVX2 安全）覆盖 CUDA 版的 ggml-cpu.dll，二者同为 0.3.35、
+#   ABI 一致。实测 i9-13900H（AVX/AVX2✔、AVX-512✘）+ RTX 4050 全层 offload
+#   正常、对话正常、退出 EXIT=0。
+#
+# “三指令集动态选择”真相：不为 AVX/AVX2/AVX-512 各打一个 wheel——单一
+#   wheel 内置 LLAMAFILE 运行时，加载时按本机 CPU 自动调度；实践 CPU 下限
+#   为 AVX2。设备层由探测器按每个解释器分别探测 CPU / CUDA12 变体。
+#
+# 官方 wheel 是 py3-none（ctypes 绑定按 DLL 加载），同一 wheel 可用于
+# py3.10/3.11/3.12，版本相关依赖只有 numpy。
+#
+# 缺组件时：v0.2.0 用「Wheel 自动交换器 / GPU 加速变体」卡一键补齐（顺序
+# 官网→清华→阿里）；v0.1.0 请手动放置或升级 v0.2.0。只下载 win_amd64
+# 预编译，不源码编译。运行期解压到 work/variants/，以戳为记。
+#
+# =====================================================================
+# A. 模型推理（必需；缺失则 GGUF 推理不可用，确定性报告不受影响）
+# =====================================================================
+llama_cpp_python==0.3.35
+numpy>=2.0,<3.0            ; python_version >= "3.12" and platform_system == "Windows"
+typing_extensions>=4.14.1  # 不得锁 4.12.2：会与 pydantic 2.13.x 冲突
+diskcache>=5.6.1           # llama_cpp.llama_cache 的硬依赖，缺失即 import 失败
+jinja2>=3.1                # 聊天模板；便携环境由 PBP_Python_module_addon
+                           #         offline_pkgs 提供 3.1.6，缺省时请自行补齐
+markupsafe>=2.1            # jinja2 依赖；便携环境由底座模组提供 3.0.3
+
+# =====================================================================
+# B. 底层解析 / 排版依赖（cp312 二进制 wheel）
+# =====================================================================
+lxml>=6.1,<7.0             ; python_version >= "3.12" and platform_system == "Windows"
+Pillow>=12.0,<13.0         ; python_version >= "3.12" and platform_system == "Windows"
+et_xmlfile>=2.0            # openpyxl 依赖（py3-none-any）
+XlsxWriter>=3.2            # python-pptx 图表（py3-none-any）
+
+# =====================================================================
+# C. 文件解析 / 办公导出（reader + office）
+# =====================================================================
+python-docx>=1.2.0
+openpyxl>=3.1.5
+python-pptx>=1.0.2
+
+# =====================================================================
+# 随包已验证的 wheel 清单（offline_pkgs 实际内容，cp312 便携环境）
+# =====================================================================
+#   llama_cpp_python-0.3.35-py3-none-win_amd64.whl   （根目录 CPU 兜底；真正的 CPU/CUDA12 变体在 llama_variants/）
+#   numpy-2.5.3-cp312-cp312-win_amd64.whl
+#   lxml-6.1.3-cp312-cp312-win_amd64.whl
+#   pillow-12.3.0-cp312-cp312-win_amd64.whl
+#   python_docx-1.2.0-py3-none-any.whl
+#   openpyxl-3.1.5-py2.py3-none-any.whl
+#   python_pptx-1.0.2-py3-none-any.whl
+#   et_xmlfile-2.0.0-py3-none-any.whl
+#   xlsxwriter-3.2.9-py3-none-any.whl
+#   typing_extensions-4.16.0-py3-none-any.whl
+#   diskcache-5.6.3-py3-none-any.whl
+#   jinja2 / markupsafe 由底座模组 PBP_Python_module_addon 的 offline_pkgs 提供
+#
+# =====================================================================
+# 本机 Python 3.11 的特殊说明（正常现象，不是 bug）
+# =====================================================================
+# 在 Python 3.11 环境中 pip 会自动选择 cp311 兼容版本，例如：
+#   numpy 2.5.3  -> 1.26.4（numpy 2.x 部分 wheel 不覆盖 cp311）
+#   lxml  6.1.3  -> 5.3.0
+#   Pillow 12.3.0 -> 10.4.0
+#   python-docx 1.2.0 -> 1.1.2
+# 三级探测器只检查“能否真正 import / 加载 DLL”，不强制版本一致；
+# 只要 import 成功即判定本机环境可用。注意本机环境若已安装
+# pydantic 2.13.x，typing_extensions 必须 >= 4.14.1，切勿降级锁定。
+# =====================================================================

@@ -1,0 +1,70 @@
+{
+  "schema_version": "2.4.0",
+  "addon_type": "module_addon",
+  "addon_id": "pbp.eternal_sofia",
+  "addon_name": "PBP Eternal-Sofia AI 离线推理引擎",
+  "addon_name_en": "PBP Eternal-Sofia AI Offline Inference Engine",
+  "addon_version": "0.2.0",
+  "publisher": "PBP-OFFICIAL",
+  "official": true,
+  "signature": "PBP-OFFICIAL-ETERNAL-SOFIA",
+  "compat_app": ">=2.4.0,<3.0.0",
+  "entry_point": "eternal_sofia.addon_entry:EternalSofiaAddon",
+  "registry_namespace": "pbp.addons.eternal_sofia",
+  "dependencies": [
+    {
+      "addon_id": "pbp.python_runtime",
+      "version": ">=0.1.0,<1.0.0"
+    }
+  ],
+  "linkages": [
+    { "addon_id": "pbp.grey_box_addon", "capability": "读取灰箱开关/噪声α/蒙特卡洛稳定性，纳入 AI 报告" },
+    { "addon_id": "pbp.primary_school_bridge", "capability": "读取活动学科与核心素养维度，产出学科针对性建议" },
+    { "addon_id": "pbp.chart3d", "capability": "读取三维掌握矩阵并转译成 LLM 可读映射表" }
+  ],
+  "supported_plugins": {
+    "pbp.llm.model_qwen35_2b": ">=0.1.0,<1.0.0",
+    "pbp.llm.model_qwen3_17b": ">=0.1.0,<1.0.0",
+    "pbp.llm.reader": ">=0.1.0,<1.0.0",
+    "pbp.llm.office": ">=0.1.0,<1.0.0",
+    "pbp.llm.eye_of_sleuth": ">=0.1.0,<1.0.0",
+    "pbp.llm.model_qwen3_vl_2b": ">=0.1.0,<1.0.0",
+    "pbp.llm.model_qwen25_vl_3b": ">=0.1.0,<1.0.0",
+    "pbp.llm.wheel_switcher": ">=0.1.0,<1.0.0"
+  },
+  "can_disable": true,
+  "permissions": [
+    "read_bkt_result",
+    "read_bkt_payload",
+    "local_http_server",
+    "spawn_subprocess",
+    "python_subprocess",
+    "file_read_models",
+    "file_read_upload",
+    "file_write_export",
+    "localhost_only",
+    "read_addon_grey_box",
+    "read_addon_primary_school_bridge",
+    "read_addon_chart3d"
+  ],
+  "ui": {
+    "panel": "ui/panel.html",
+    "scripts": [
+      "ui/panel.js"
+    ],
+    "kind": "panel",
+    "name": "Eternal-Sofia AI 助手"
+  },
+  "assets": {
+    "icon_png": "assets/Eternal-Sofia.png",
+    "icon_ico": "assets/Eternal-Sofia.ico"
+  },
+  "inference_server": {
+    "host": "127.0.0.1",
+    "port": 5010
+  },
+  "wheels_dir": "offline_pkgs",
+  "pydeps": [
+    "llama-cpp-python"
+  ]
+}
