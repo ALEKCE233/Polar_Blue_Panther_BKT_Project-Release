@@ -1,7 +1,8 @@
+# LICENSE-CLIENT — PBP main client private license (Polar Blue Panther Proprietary Client License)
+
 > **Bilingual edition / 双语版本**：本文件英文译文在前、中文原文在后；译文为机器辅助参考译文，若与中文原文有歧义，以中文原文为准。
 > The English translation appears first, followed by the original Chinese text. The translation is machine-assisted for reference; the Chinese original prevails.
 
-# LICENSE-CLIENT — PBP main client private license (Polar Blue Panther Proprietary Client License)
 
 **Scope of application**: This document applies to the main client module in the Polar Blue Panther BKT (PBP-BKT) project, including but not limited to:
 

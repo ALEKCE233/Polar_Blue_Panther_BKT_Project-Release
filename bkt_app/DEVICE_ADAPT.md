@@ -1,7 +1,8 @@
+# PBP_BKT High and low configuration device adaptation instructions (DEVICE_ADAPT.md, V2.4.1)
+
 > **Bilingual edition / 双语版本**：本文件英文译文在前、中文原文在后；译文为机器辅助参考译文，若与中文原文有歧义，以中文原文为准。
 > The English translation appears first, followed by the original Chinese text. The translation is machine-assisted for reference; the Chinese original prevails.
 
-# PBP_BKT High and low configuration device adaptation instructions (DEVICE_ADAPT.md, V2.4.1)
 
 > **v2.4.2 Note**: The dual-mode (main thread/WebWorker) and three-level Python environment detection strategy remains unchanged in v2.4.2; portable Python has been solidified as the base Addon `pbp.python_runtime` (external parent directory, startup binding, non-hot-swappable), and Sofia inference automatically falls back to the base when the native Python is not satisfied.
 

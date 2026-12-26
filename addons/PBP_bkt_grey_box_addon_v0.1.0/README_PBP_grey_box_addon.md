@@ -1,7 +1,8 @@
+# PBP BKT gray box enhancement module v0.0.1
+
 > **Bilingual edition / 双语版本**：本文件英文译文在前、中文原文在后；译文为机器辅助参考译文，若与中文原文有歧义，以中文原文为准。
 > The English translation appears first, followed by the original Chinese text. The translation is machine-assisted for reference; the Chinese original prevails.
 
-# PBP BKT gray box enhancement module v0.0.1
 # PBP BKT Grey-Box Enhancement Addon v0.0.1
 
 > **Official Addon** ⭐

@@ -1,7 +1,8 @@
+# PBP Python Module Addon · v0.0.2
+
 > **Bilingual edition / 双语版本**：本文件英文译文在前、中文原文在后；译文为机器辅助参考译文，若与中文原文有歧义，以中文原文为准。
 > The English translation appears first, followed by the original Chinese text. The translation is machine-assisted for reference; the Chinese original prevails.
 
-# PBP Python Module Addon · v0.0.2
 
 > **v0.0.2 update (PBP open source plug-in standard communication protocol v2.1.0)**:
 > - manifest.json normalized to plug-in standard format (added plugin_id / plugin_type / signature / dependencies / conflicts / permissions / files hash list)

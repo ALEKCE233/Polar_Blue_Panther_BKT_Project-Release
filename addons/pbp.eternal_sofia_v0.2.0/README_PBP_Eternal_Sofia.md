@@ -1,7 +1,8 @@
+# Eternal-Sofia · PBP-BKT offline LLM inference module
+
 > **Bilingual edition / 双语版本**：本文件英文译文在前、中文原文在后；译文为机器辅助参考译文，若与中文原文有歧义，以中文原文为准。
 > The English translation appears first, followed by the original Chinese text. The translation is machine-assisted for reference; the Chinese original prevails.
 
-# Eternal-Sofia · PBP-BKT offline LLM inference module
 
 **Addon**: `pbp.eternal_sofia` v0.2.0 (system capability layer/offline inference engine, including Eye-Of-Sleuth vision, Wheel automatic switcher, GPU variant engine and hybrid CPU backend)
 **Plugins**：`pbp.llm.model_qwen35_2b`、`pbp.llm.model_qwen3_17b`、`pbp.llm.reader`、`pbp.llm.office`、`pbp.llm.eye_of_sleuth`、`pbp.llm.model_qwen3_vl_2b`、`pbp.llm.model_qwen25_vl_3b`、`pbp.llm.wheel_switcher`

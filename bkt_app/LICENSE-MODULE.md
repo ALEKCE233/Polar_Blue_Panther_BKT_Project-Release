@@ -1,7 +1,8 @@
+# LICENSE-MODULE — Plug-in module MIT License (MIT License)
+
 > **Bilingual edition / 双语版本**：本文件英文译文在前、中文原文在后；译文为机器辅助参考译文，若与中文原文有歧义，以中文原文为准。
 > The English translation appears first, followed by the original Chinese text. The translation is machine-assisted for reference; the Chinese original prevails.
 
-# LICENSE-MODULE — Plug-in module MIT License (MIT License)
 
 > **Applicable version**: v2.3.0
 > **v2.3.0 dual-layer plug-in system description**: Since v2.3.0, this license covers both **module-addon (plug-in module, including 🟩basic base and 🟢optional extension)** and **plug-in (small component library/plug-in library)** two types of components, both of which are applicable to the **MIT License**.

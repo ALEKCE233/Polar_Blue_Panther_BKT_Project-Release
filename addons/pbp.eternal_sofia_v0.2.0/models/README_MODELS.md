@@ -1,7 +1,8 @@
+# Model file placement directory / Models directory
+
 > **Bilingual edition / 双语版本**：本文件英文译文在前、中文原文在后；译文为机器辅助参考译文，若与中文原文有歧义，以中文原文为准。
 > The English translation appears first, followed by the original Chinese text. The translation is machine-assisted for reference; the Chinese original prevails.
 
-# Model file placement directory / Models directory
 
 This mod is **not packaged or distributed** GGUF large model weights (approximately 1.9–2.1 GB each).
 Please put one (or both) of the following two Q8_0 quantization files into this directory:

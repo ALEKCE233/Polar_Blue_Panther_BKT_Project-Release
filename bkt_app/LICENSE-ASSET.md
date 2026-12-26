@@ -1,7 +1,8 @@
+# LICENSE-ASSET — Static assets and branding assets CC-BY-NC-SA 4.0 Statement
+
 > **Bilingual edition / 双语版本**：本文件英文译文在前、中文原文在后；译文为机器辅助参考译文，若与中文原文有歧义，以中文原文为准。
 > The English translation appears first, followed by the original Chinese text. The translation is machine-assisted for reference; the Chinese original prevails.
 
-# LICENSE-ASSET — Static assets and branding assets CC-BY-NC-SA 4.0 Statement
 
 **Scope of application**: This file applies to all static resources and brand materials in the Polar Blue Panther BKT (PBP-BKT) project, including but not limited to:
 

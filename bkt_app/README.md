@@ -1,7 +1,8 @@
+# Polar Blue Panther BKT Knowledge Tracking Console (native web version) · v2.4.4-E Public Release
+
 > **Bilingual edition / 双语版本**：本文件英文译文在前、中文原文在后；译文为机器辅助参考译文，若与中文原文有歧义，以中文原文为准。
 > The English translation appears first, followed by the original Chinese text. The translation is machine-assisted for reference; the Chinese original prevails.
 
-# Polar Blue Panther BKT Knowledge Tracking Console (native web version) · v2.4.4-E Public Release
 
 > **Release Statement (v2.4.4-E Release)**: This public release **does not contain any AI large model weight files (.gguf)**. The local large model capabilities of modules such as Eternal-Sofia require users to obtain the weights themselves and place them according to the instructions of `addons\pbp.eternal_sofia_v0.2.0\models\README_MODELS.md` before enabling them; when the weights are not placed, all deterministic functions such as BKT calculation, rule reporting, file import and export, etc. are not affected, and AI polishing is automatically downgraded to template direct output.
 

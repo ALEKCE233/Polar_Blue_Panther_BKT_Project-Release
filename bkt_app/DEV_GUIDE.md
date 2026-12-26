@@ -1,7 +1,8 @@
+# PBP_BKT development specification (DEV_GUIDE.md, V2.4.2)
+
 > **Bilingual edition / 双语版本**：本文件英文译文在前、中文原文在后；译文为机器辅助参考译文，若与中文原文有歧义，以中文原文为准。
 > The English translation appears first, followed by the original Chinese text. The translation is machine-assisted for reference; the Chinese original prevails.
 
-# PBP_BKT development specification (DEV_GUIDE.md, V2.4.2)
 
 > Development discipline for maintainers. Starting from V2.0.0, new algorithm engine layer specifications are added above the original architecture redline (see project_arch.md Chapter 8); V2.0.1 is updated simultaneously (relaxed self-test, module identification, occupancy detection, safe mode); **V2.2.0 major architectural changes**: BKT inference kernel independently serves Flask (bkt_core_server.py, port 5001, local isolation sandbox), and the main client only passes HTTP API Calling the kernel, dual-process architecture, the client is permanently closed source. **V2.3.0 architecture changes**: Establish a two-layer plug-in system (module-addon vs plug-in) + dual role classification of modules (🟩Basic base / 🟢Optional extension). **V2.4.0 architecture destructive reconstruction**: Abolish all forward compatibility logic of v2. **V2.4.1**: Kernel degradation fix + start Splash.
 > Language: Chinese and English. Principle: **New functions converge to peripheral modules; do not change bkt_core.py; new code must be included in the selftest self-test and regression toolkit. **

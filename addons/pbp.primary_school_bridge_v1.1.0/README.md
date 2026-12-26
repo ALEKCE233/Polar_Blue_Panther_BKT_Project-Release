@@ -1,7 +1,8 @@
+# pbp.primary_school_bridge · Primary school curriculum standard BKT bridge plug-in module
+
 > **Bilingual edition / 双语版本**：本文件英文译文在前、中文原文在后；译文为机器辅助参考译文，若与中文原文有歧义，以中文原文为准。
 > The English translation appears first, followed by the original Chinese text. The translation is machine-assisted for reference; the Chinese original prevails.
 
-# pbp.primary_school_bridge · Primary school curriculum standard BKT bridge plug-in module
 
 > **Addon ID**：`pbp.primary_school_bridge`
 > **Version**: v1.0.0
