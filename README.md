@@ -33,6 +33,12 @@ This repository is the public release distribution of **Polar Blue Panther BKT (
 - `bkt_app/project_arch.md`, `project_arch_校验清单.md`, `ARCHITECTURE_COMPLIANCE_REPORT.md`, `DEV_GUIDE.md`, `DEVICE_ADAPT.md`
 - `addons/.../README*.md` — addon documentation
 
+## Contact
+
+- **Author GitHub**: https://github.com/ALEKCE233
+- **Bilibili**: https://space.bilibili.com/393433555
+- **Project Repository**: https://github.com/ALEKCE233/Polar_Blue_Panther_BKT_Project-Release
+
 ## Copyright
 
 Copyright (c) 2024-2026 Polar Blue Panther. All Rights Reserved.
@@ -73,6 +79,12 @@ Copyright (c) 2024-2026 Polar Blue Panther. All Rights Reserved.
 - `bkt_app/PBP_BKT用户使用与维护手册.md` — 用户使用与维护手册
 - `bkt_app/project_arch.md`、`project_arch_校验清单.md`、`ARCHITECTURE_COMPLIANCE_REPORT.md`、`DEV_GUIDE.md`、`DEVICE_ADAPT.md`
 - `addons/.../README*.md` — 各外挂模组说明
+
+## 联系方式
+
+- **作者 GitHub**：https://github.com/ALEKCE233
+- **哔哩哔哩**：https://space.bilibili.com/393433555
+- **项目仓库**：https://github.com/ALEKCE233/Polar_Blue_Panther_BKT_Project-Release
 
 ## 版权声明
 

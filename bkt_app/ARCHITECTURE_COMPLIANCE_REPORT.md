@@ -253,7 +253,7 @@ PBP-BKT v2.2.0 meets the following citation specifications in academic research:
 
 The following format is recommended when citing this project in academic papers:
 
-> Polar Blue Panther BKT (v2.2.0), the BKT inference kernel is open source under AGPLv3, and the main client is distributed closed source under the PBP private license. Project address: https://github.com/[username]/pbp-bkt
+> Polar Blue Panther BKT (v2.2.0), the BKT inference kernel is open source under AGPLv3, and the main client is distributed closed source under the PBP private license. Project address: https://github.com/ALEKCE233/Polar_Blue_Panther_BKT_Project-Release
 
 ---
 
@@ -653,7 +653,7 @@ PBP-BKT v2.2.0 满足学术研究中的以下引用规范：
 
 推荐在学术论文中引用本项目时使用以下格式：
 
-> Polar Blue Panther BKT (v2.2.0), BKT 推理内核以 AGPLv3 开源，主客户端以 PBP 私有许可闭源分发。项目地址：https://github.com/[username]/pbp-bkt
+> Polar Blue Panther BKT (v2.2.0), BKT 推理内核以 AGPLv3 开源，主客户端以 PBP 私有许可闭源分发。项目地址：https://github.com/ALEKCE233/Polar_Blue_Panther_BKT_Project-Release
 
 ---
 

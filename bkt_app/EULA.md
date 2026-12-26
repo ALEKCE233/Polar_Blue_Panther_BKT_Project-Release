@@ -51,7 +51,7 @@ Starting from v2.2.0, this software adopts **process-level isolation architectur
 - Decompile, disassemble, reverse engineer the kernel, extract and restore the BKT algorithm and parameter estimation process
 - Any form of commercial use (SaaS, commercial deployment, packaged sales, OEM integration, commercial course sales, profitable secondary distribution)
 - Secondary distribution of the kernel or its decompiled/modified version
-- Commercial License: For commercial use, please contact the author Polar Blue Panther to obtain
+- Commercial License: For commercial use, please contact the author Polar Blue Panther via GitHub (https://github.com/ALEKCE233) or Bilibili (https://space.bilibili.com/393433555) to obtain
 
 #### Second layer: PBP main client (PBP custom private license, closed source)
 
@@ -259,10 +259,12 @@ The author reserves the right to modify this Agreement at any time. The revised 
 
 ## 10. Contact information
 
-- **Author**: Polar Blue Panther
-- **Project Warehouse**: https://github.com/[username]/pbp-bkt
-- **Commercial licensing consultation**: Contact the author to obtain
-- **Technical Support and Feedback**: Submit through the project warehouse Issue
+- **Author**: Polar Blue Panther (ALEKCE233)
+- **GitHub**: https://github.com/ALEKCE233
+- **Project Repository**: https://github.com/ALEKCE233/Polar_Blue_Panther_BKT_Project-Release
+- **Bilibili**: https://space.bilibili.com/393433555
+- **Commercial licensing consultation**: Contact the author via GitHub or Bilibili
+- **Technical Support and Feedback**: Submit an Issue in the project repository
 
 ---
 
@@ -331,7 +333,7 @@ v2.2.0 起，本软件采用**进程级隔离架构**：
 - 反编译、反汇编、逆向工程内核，提取还原 BKT 算法与参数估计过程
 - 任何形式的商业使用（SaaS、商业部署、打包售卖、OEM 集成、商业课程售卖、盈利性二次分发）
 - 二次分发内核或其反编译/修改版本
-- 商业授权：如需商业使用，请联系作者 Polar Blue Panther 获取
+- 商业授权：如需商业使用，请通过 GitHub（https://github.com/ALEKCE233）或哔哩哔哩（https://space.bilibili.com/393433555）联系作者 Polar Blue Panther 获取
 
 #### 第二层：PBP 主客户端（PBP 自定义私有许可，闭源）
 
@@ -539,9 +541,11 @@ BKT 推理内核（`bkt_core.py`、`bkt_core_server.py`）为作者私有闭源�
 
 ## 十、联系方式
 
-- **作者**：Polar Blue Panther
-- **项目仓库**：https://github.com/[username]/pbp-bkt
-- **商业授权咨询**：联系作者获取
+- **作者**：Polar Blue Panther（ALEKCE233）
+- **GitHub**：https://github.com/ALEKCE233
+- **项目仓库**：https://github.com/ALEKCE233/Polar_Blue_Panther_BKT_Project-Release
+- **哔哩哔哩**：https://space.bilibili.com/393433555
+- **商业授权咨询**：通过 GitHub 或哔哩哔哩联系作者
 - **技术支持与反馈**：通过项目仓库 Issue 提交
 
 ---

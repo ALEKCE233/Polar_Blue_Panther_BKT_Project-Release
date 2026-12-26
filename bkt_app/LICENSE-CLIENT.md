@@ -167,7 +167,7 @@ Copyright © 2024-2026 Polar Blue Panther. All Rights Reserved.
 
 The final interpretation right of this license agreement belongs to the original author. Without written authorization, no organization or individual may use this software in violation of the terms of this license.
 
-**Commercial licensing and cooperation consultation**: Contact the original author Polar Blue Panther
+**Commercial licensing and cooperation consultation**: Contact the original author Polar Blue Panther via GitHub (https://github.com/ALEKCE233) or Bilibili (https://space.bilibili.com/393433555)
 
 ---
 
@@ -338,4 +338,4 @@ Copyright © 2024-2026 Polar Blue Panther. All Rights Reserved.
 
 本许可协议的最终解释权归原作者所有。未经书面授权，任何单位和个人不得违反本许可条款使用本软件。
 
-**商业授权与合作咨询**：联系原作者 Polar Blue Panther
+**商业授权与合作咨询**：通过 GitHub（https://github.com/ALEKCE233）或哔哩哔哩（https://space.bilibili.com/393433555）联系原作者 Polar Blue Panther

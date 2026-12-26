@@ -47,7 +47,7 @@ This work is licensed under a **Creative Commons Attribution-NonCommercial-Share
 - Profitable secondary distribution
 - Use brand materials for marketing and promotion of commercial products
 - Use LOGO for the identification and packaging of commercial products
-- For commercial use, you must contact the original author to obtain independent commercial authorization
+- For commercial use, you must contact the original author via GitHub (https://github.com/ALEKCE233) or Bilibili (https://space.bilibili.com/393433555) to obtain independent commercial authorization
 
 #### 3. ShareAlike
 - Derivative works based on the modification, reconstruction, secondary development and external distribution of this material
@@ -83,7 +83,7 @@ When using the charts, visualization templates, and document materials of this p
 - ✅ Must retain CC BY-NC-SA 4.0 license statement
 
 Recommended citation format:
-> Polar Blue Panther BKT (v2.2.0), https://github.com/[username]/pbp-bkt, Licensed under CC BY-NC-SA 4.0.
+> Polar Blue Panther BKT (v2.2.0), https://github.com/ALEKCE233/Polar_Blue_Panther_BKT_Project-Release, Licensed under CC BY-NC-SA 4.0.
 
 ---
 
@@ -120,7 +120,7 @@ The final interpretation rights of the CC BY-NC-SA 4.0 license statement of this
 
 **Protocol link**:
 - CC BY-NC-SA 4.0：https://creativecommons.org/licenses/by-nc-sa/4.0/
-- Commercial licensing inquiries: Contact the original author Polar Blue Panther
+- Commercial licensing inquiries: Contact the original author Polar Blue Panther via GitHub (https://github.com/ALEKCE233) or Bilibili (https://space.bilibili.com/393433555)
 
 ---
 
@@ -171,7 +171,7 @@ The final interpretation rights of the CC BY-NC-SA 4.0 license statement of this
   - 盈利性二次分发
   - 将品牌素材用于商业产品的营销与推广
   - 将 LOGO 用于商业产品的标识与包装
-- 如需商业使用，必须联系原作者获得独立商业授权
+- 如需商业使用，必须通过 GitHub（https://github.com/ALEKCE233）或哔哩哔哩（https://space.bilibili.com/393433555）联系原作者获得独立商业授权
 
 #### 3. 相同方式共享（ShareAlike）
 - 基于本素材的修改、重构、二次开发并对外分发的衍生作品
@@ -207,7 +207,7 @@ Polar Blue Panther 项目 LOGO 与品牌标识的使用，除遵守 CC BY-NC-SA 
 - ✅ 必须保留 CC BY-NC-SA 4.0 许可声明
 
 推荐引用格式：
-> Polar Blue Panther BKT (v2.2.0), https://github.com/[username]/pbp-bkt, Licensed under CC BY-NC-SA 4.0.
+> Polar Blue Panther BKT (v2.2.0), https://github.com/ALEKCE233/Polar_Blue_Panther_BKT_Project-Release, Licensed under CC BY-NC-SA 4.0.
 
 ---
 
@@ -244,4 +244,4 @@ Copyright © 2024-2026 Polar Blue Panther. All Rights Reserved.
 
 **协议链接**：
 - CC BY-NC-SA 4.0：https://creativecommons.org/licenses/by-nc-sa/4.0/
-- 商业授权咨询：联系原作者 Polar Blue Panther
+- 商业授权咨询：通过 GitHub（https://github.com/ALEKCE233）或哔哩哔哩（https://space.bilibili.com/393433555）联系原作者 Polar Blue Panther

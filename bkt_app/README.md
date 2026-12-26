@@ -63,7 +63,7 @@ Starting from v2.2.0, the BKT inference kernel runs in an independent process (`
 
 | Levels | Modules | License Agreement | Description |
 |:---|:---|:---|:---|
-| **Layer 1** | BKT inference kernel (`bkt_core.py`, `bkt_core_server.py`) | **PBP private closed source license (from v2.4.3)** | Non-commercial education/scientific research/demonstration use; **Closed source distribution, non-disclosure of kernel source code**; Reverse/decompilation, commercial use, secondary distribution is prohibited; For commercial use, please contact the author for authorization. (Before v2.4.3, it was AGPLv3 + commercial license dual license) |
+| **Layer 1** | BKT inference kernel (`bkt_core.py`, `bkt_core_server.py`) | **PBP private closed source license (from v2.4.3)** | Non-commercial education/scientific research/demonstration use; **Closed source distribution, non-disclosure of kernel source code**; Reverse/decompilation, commercial use, secondary distribution is prohibited; For commercial use, please contact the author via GitHub (https://github.com/ALEKCE233) or Bilibili (https://space.bilibili.com/393433555) for authorization. (Before v2.4.3, it was AGPLv3 + commercial license dual license) |
 | **Tier 2** | PBP main client (`app.py`, `static/`, `cache.py`, `config_io.py`, `state.py`, `resmon.py`, `envprobe.py`, `plugin_scanner.py`, `pretest.py`, `selftest.py`, `launcher.pyw`, `start_all.py`, packaged build script) | **PBP Custom Private License (Closed Source)** | Completely closed-source binary distribution during the internal testing phase, no client source code will be disclosed; during the public testing phase, the author reserves the final decision on whether to disclose the source code; only for non-commercial academic/teaching use; reverse engineering, decompilation, tampering, commercial distribution, and secondary sales are prohibited; the original author's copyright signature must be retained |
 | **Third layer** | All official/third-party plug-in modules (`module-addons`) | **MIT License (permanent)** | Official modules: portable compatible Python runtime environment, LLM data analysis and interpretation module (under planning), three-dimensional vector drawing and data export module (under planning), iFlytek cloud device adaptation API module (under planning), seewo teaching equipment cloud adaptation API module (under planning); third-party compliance access modules are unified MIT open source; **Note**: The module code is completely open to MIT, but the module's behavior of calling the bkt_core kernel service is still subject to the kernel's private license and cannot be bypassed for commercial use |
 | **Level 4** | All static resources and brand materials (LOGO, brand vision, SVG charts, interface skins, project documents, user manuals, bilingual copywriting, supporting paper display materials) | **CC-BY-NC-SA 4.0** | Non-commercial, signed, share alike |
@@ -97,7 +97,7 @@ Users are responsible for complying with the original open source agreement of e
 - **PBP kernel/client private license**: see `LICENSE-CORE.md` / `LICENSE-CLIENT.md` (closed source, not open to the public)
 - **MIT License**：https://opensource.org/licenses/MIT
 - **CC BY-NC-SA 4.0**：https://creativecommons.org/licenses/by-nc-sa/4.0/
-- **Commercial Licensing Inquiries**: Contact the original author Polar Blue Panther
+- **Commercial Licensing Inquiries**: Contact the original author Polar Blue Panther via GitHub (https://github.com/ALEKCE233) or Bilibili (https://space.bilibili.com/393433555)
 
 ---
 
@@ -607,7 +607,7 @@ v2.2.0 起，BKT 推理内核运行在**独立进程**（`bkt_core_server.py`，
 
 | 层级 | 模块 | 许可协议 | 说明 |
 |:---|:---|:---|:---|
-| **第一层** | BKT 推理内核（`bkt_core.py`、`bkt_core_server.py`） | **PBP 私有闭源许可（v2.4.3 起）** | 非商业教育/科研/演示使用；**闭源分发、不公开内核源码**；禁止逆向/反编译、商业使用、二次分发；商业用途联系作者授权。（v2.4.3 前为 AGPLv3 + 商业授权双许可） |
+| **第一层** | BKT 推理内核（`bkt_core.py`、`bkt_core_server.py`） | **PBP 私有闭源许可（v2.4.3 起）** | 非商业教育/科研/演示使用；**闭源分发、不公开内核源码**；禁止逆向/反编译、商业使用、二次分发；商业用途请通过 GitHub（https://github.com/ALEKCE233）或哔哩哔哩（https://space.bilibili.com/393433555）联系作者授权。（v2.4.3 前为 AGPLv3 + 商业授权双许可） |
 | **第二层** | PBP 主客户端（`app.py`、`static/`、`cache.py`、`config_io.py`、`state.py`、`resmon.py`、`envprobe.py`、`plugin_scanner.py`、`pretest.py`、`selftest.py`、`launcher.pyw`、`start_all.py`、打包构建脚本） | **PBP 自定义私有许可（闭源）** | 内测阶段完全闭源二进制分发，不公开任何客户端源码；公测阶段作者保留是否公开源码的最终决定权；仅限非商业学术/教学使用；禁止逆向、反编译、篡改、商用分发、二次售卖；必须保留原作者版权署名 |
 | **第三层** | 全部官方/第三方外挂模组（`module-addons`） | **MIT License（永久不变）** | 官方模组：便携式兼容 Python 运行环境、LLM 数据分析解读模组（规划中）、三维矢量绘图与数据导出模组（规划中）、科大讯飞云设备适配 API 模组（规划中）、希沃教学设备云适配 API 模组（规划中）；第三方合规接入模组统一 MIT 开源；**注意**：模组代码为 MIT 完全开放，但模组调用 bkt_core 内核服务的行为仍受内核私有许可约束，不可绕过内核授权进行商用 |
 | **第四层** | 全部静态资源与品牌素材（LOGO、品牌视觉、SVG 图表、界面皮肤、项目文档、使用手册、双语文案、论文配套展示素材） | **CC-BY-NC-SA 4.0** | 非商用、署名、相同方式共享 |
@@ -641,7 +641,7 @@ v2.2.0 起，BKT 推理内核运行在**独立进程**（`bkt_core_server.py`，
 - **PBP 内核/客户端私有许可**：见 `LICENSE-CORE.md` / `LICENSE-CLIENT.md`（闭源，不公开源码）
 - **MIT License**：https://opensource.org/licenses/MIT
 - **CC BY-NC-SA 4.0**：https://creativecommons.org/licenses/by-nc-sa/4.0/
-- **商业授权咨询**：联系原作者 Polar Blue Panther
+- **商业授权咨询**：通过 GitHub（https://github.com/ALEKCE233）或哔哩哔哩（https://space.bilibili.com/393433555）联系原作者 Polar Blue Panther
 
 ---
 

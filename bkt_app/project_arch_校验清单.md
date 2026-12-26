@@ -317,7 +317,7 @@ py -3.12 run_tests.py --src D:\BKT\bkt_app
 | C.6.1 | Title bar | Displays the "Polar Blue Panther BKT Chunk Tracking Console" with the `Language` drop-down on the right |
 | C.6.2 | Change to English | Interface, FakeShell output, chart axis labels and legends, CSV header **all** changed to English |
 | C.6.3 | Export configuration | Language settings are written to JSON; the interface language is automatically restored after import |
-| C.6.4 | Copyright entrance | Avatar on the right side of the label + "©Copyright: Polar Blue Panther", click to jump to bilibili homepage |
+| C.6.4 | Copyright entrance | Avatar on the right side of the label + "©Copyright: Polar Blue Panther", click to jump to the bilibili homepage (https://space.bilibili.com/393433555) |
 | C.6.5 | Drag the center seam | The left and right columns are adjustable, and there are minimum width restrictions on both sides, so they will not be squeezed to the point of being unusable |
 | C.6.6 | Secondary confirmation box | Fade in and out animation; click mask to cancel |
 
@@ -722,7 +722,7 @@ py -3.12 run_tests.py --src D:\BKT\bkt_app
 | C.6.1 | 标题栏 | 显示「Polar Blue Panther BKT 组块追踪控制台」，右侧为 `Language` 下拉 |
 | C.6.2 | 切 English | 界面、FakeShell 输出、图表轴标签与图例、CSV 表头**全部**变英文 |
 | C.6.3 | 导出配置 | 语言设置写入 JSON；导入后界面语言自动还原 |
-| C.6.4 | 版权入口 | 标签右侧头像 + 「©版权所有：Polar Blue Panther」，点击跳转 bilibili 主页 |
+| C.6.4 | 版权入口 | 标签右侧头像 + 「©版权所有：Polar Blue Panther」，点击跳转 bilibili 主页（https://space.bilibili.com/393433555） |
 | C.6.5 | 拖动中缝 | 左右分栏可调，两侧均有最小宽度限制，不会挤到不可用 |
 | C.6.6 | 二次确认框 | 淡入淡出动画；点遮罩可取消 |
 

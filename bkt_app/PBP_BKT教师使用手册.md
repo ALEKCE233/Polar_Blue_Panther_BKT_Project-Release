@@ -97,7 +97,7 @@ This tool is **free** for everyone to use, but there are a few "rules of use":
 >
 > **Terms of Use**
 >
-> 1. **Scope of use** All core modules under the CC BY-NC-SA 4.0 agreement are strictly prohibited for commercial use and can only be used for non-commercial education and teaching, academic research and project demonstrations. Paid services, commercial deployment, commercial course sales, and profitable secondary distribution are prohibited. For commercial authorization, please contact the original author.
+> 1. **Scope of use** All core modules under the CC BY-NC-SA 4.0 agreement are strictly prohibited for commercial use and can only be used for non-commercial education and teaching, academic research and project demonstrations. Paid services, commercial deployment, commercial course sales, and profitable secondary distribution are prohibited. For commercial authorization, please contact the original author via GitHub (https://github.com/ALEKCE233) or Bilibili (https://space.bilibili.com/393433555).
 > 2. **Obligation to retain signature** Any secondary use, modification, or distribution (source code or compiled EXE) shall not remove, obscure, or tamper with the signature and copyright mark of the original author of this project. Derivative works must be prominently credited as originating from this Project.
 > 3. **Share Alike Terms** If you modify, reconstruct, re-develop and distribute derivative works based on the core modules of the CC BY-NC-SA agreement, the derivative works must be released under the CC BY-NC-SA 4.0 agreement and comply with the same non-commercial, signature, and sharing restrictions.
 > 4. **Disclaimer** This system is a scientific research prototype and does not guarantee stability, versatility and business reliability. Users bear all risks of use and the author is not responsible for any direct or indirect losses.
@@ -118,7 +118,7 @@ This tool is **free** for everyone to use, but there are a few "rules of use":
 > 3. **Third-Party Dependencies**　This system runs based on open-source libraries: pyBKT (MIT), Werkzeug (BSD-3-Clause), D3.js (ISC). This project calls third-party libraries via API only. No third-party source code is embedded or modified. Copyright of third-party components belongs to their respective authors.
 >
 > **Terms of Use**
-> 1. **Scope of Use**　All core modules under CC BY-NC-SA 4.0 are strictly non-commercial. They are free only for non-commercial education, academic research and research demonstration. Any paid service, commercial deployment, commercial course sale or profitable redistribution is prohibited. Commercial license can be obtained by contacting the original author.
+> 1. **Scope of Use**　All core modules under CC BY-NC-SA 4.0 are strictly non-commercial. They are free only for non-commercial education, academic research and research demonstration. Any paid service, commercial deployment, commercial course sale or profitable redistribution is prohibited. Commercial license can be obtained by contacting the original author via GitHub (https://github.com/ALEKCE233) or Bilibili (https://space.bilibili.com/393433555).
 > 2. **Attribution Requirement**　For any reuse, modification or redistribution (source code or compiled EXE), the original project author attribution and copyright marks must not be removed, obscured or altered. Derivative works must clearly state the origin from this project.
 > 3. **ShareAlike Clause**　If you modify, refactor or further develop and distribute derivative works based on the CC BY-NC-SA licensed core modules, such derivative works must be released under CC BY-NC-SA 4.0, subject to the same non-commercial, attribution and share-alike obligations.
 > 4. **Disclaimer**　This system is a research prototype. No warranty for stability, generality or operational reliability is provided. The user bears all risks arising from use. The author shall not be liable for any direct or indirect losses.
@@ -649,7 +649,7 @@ Open the **ModuleAddons** tab (top right) and pick an add-on from the drop-down;
 >
 > **使用条款**
 >
-> 1. **使用范围**　所有 CC BY-NC-SA 4.0 协议下的核心模块严格禁止商用，仅可用于非商业性质的教育教学、学术研究与课题演示。禁止付费服务、商业部署、商业课程售卖、盈利性二次分发。如需商业授权，请联系原作者。
+> 1. **使用范围**　所有 CC BY-NC-SA 4.0 协议下的核心模块严格禁止商用，仅可用于非商业性质的教育教学、学术研究与课题演示。禁止付费服务、商业部署、商业课程售卖、盈利性二次分发。如需商业授权，请通过 GitHub（https://github.com/ALEKCE233）或哔哩哔哩（https://space.bilibili.com/393433555）联系原作者。
 > 2. **署名保留义务**　任何二次使用、修改、分发（源码或编译后的 EXE），不得移除、遮挡、篡改本项目原作者署名及版权标识。衍生作品必须显著标注源自本项目。
 > 3. **相同方式共享条款**　如果你基于 CC BY-NC-SA 协议的核心模块进行修改、重构、二次开发并对外分发衍生作品，则衍生作品必须采用 CC BY-NC-SA 4.0 协议发布，遵守同等非商用、署名、同协议共享约束。
 > 4. **免责声明**　本系统属于科研原型，不保证稳定性、通用性与业务可靠性。使用者自行承担全部使用风险，作者不对任何直接或间接损失承担责任。
@@ -670,7 +670,7 @@ Open the **ModuleAddons** tab (top right) and pick an add-on from the drop-down;
 > 3. **Third-Party Dependencies**　This system runs based on open-source libraries: pyBKT (MIT), Werkzeug (BSD-3-Clause), D3.js (ISC). This project calls third-party libraries via API only. No third-party source code is embedded or modified. Copyright of third-party components belongs to their respective authors.
 >
 > **Terms of Use**
-> 1. **Scope of Use**　All core modules under CC BY-NC-SA 4.0 are strictly non-commercial. They are free only for non-commercial education, academic research and research demonstration. Any paid service, commercial deployment, commercial course sale or profitable redistribution is prohibited. Commercial license can be obtained by contacting the original author.
+> 1. **Scope of Use**　All core modules under CC BY-NC-SA 4.0 are strictly non-commercial. They are free only for non-commercial education, academic research and research demonstration. Any paid service, commercial deployment, commercial course sale or profitable redistribution is prohibited. Commercial license can be obtained by contacting the original author via GitHub (https://github.com/ALEKCE233) or Bilibili (https://space.bilibili.com/393433555).
 > 2. **Attribution Requirement**　For any reuse, modification or redistribution (source code or compiled EXE), the original project author attribution and copyright marks must not be removed, obscured or altered. Derivative works must clearly state the origin from this project.
 > 3. **ShareAlike Clause**　If you modify, refactor or further develop and distribute derivative works based on the CC BY-NC-SA licensed core modules, such derivative works must be released under CC BY-NC-SA 4.0, subject to the same non-commercial, attribution and share-alike obligations.
 > 4. **Disclaimer**　This system is a research prototype. No warranty for stability, generality or operational reliability is provided. The user bears all risks arising from use. The author shall not be liable for any direct or indirect losses.
